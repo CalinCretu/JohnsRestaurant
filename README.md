@@ -11,7 +11,7 @@ I designed and built it myself in 2024 and I still maintain it: the restaurant's
 - Installable as an app (**PWA**) and optimised images (a script with *sharp* resizes and compresses them before the build)
 
 ## Built with
-Vue 3 · Vite · Vue Router · vue-i18n · SCSS · Swiper · AOS · vite-plugin-pwa · deployed on Netlify / Vercel
+Vue 3 · Vite · Vue Router · vue-i18n · SCSS · Swiper · AOS · vite-plugin-pwa · hosted on Netlify (with a copy on Vercel)
 
 ## Run it locally
 ```bash
