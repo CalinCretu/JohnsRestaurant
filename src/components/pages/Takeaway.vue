@@ -53,17 +53,15 @@ export default {
       this.sent = false;
     },
     // Il messaggio resta in italiano: lo legge il ristorante, non il cliente.
+    // Niente prezzi, totale e orario di ritiro: al ristorante non servono.
     buildMessage() {
-      const rows = this.lines.map((l) => `${l.qty} × ${l.dish.it} – ${l.total} €`);
+      const rows = this.lines.map((l) => `${l.qty} × ${l.dish.it}`);
       return [
         '*Ordine asporto Capodanno*',
         `Nome: ${this.name}`,
         '',
         ...rows,
-        '',
-        `*Totale: ${this.total} €*`,
-        ...(this.notes ? [`Note/allergie: ${this.notes}`] : []),
-        'Ritiro: 31 dicembre, dalle 18:00 alle 19:00',
+        ...(this.notes ? ['', `Note/allergie: ${this.notes}`] : []),
       ].join('\n');
     },
     submitOrder() {
