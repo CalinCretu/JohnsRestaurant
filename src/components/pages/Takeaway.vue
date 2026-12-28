@@ -32,14 +32,18 @@ export default {
     // Il messaggio resta in italiano: lo legge il ristorante, non il cliente.
     // Niente prezzi, totale e orario di ritiro: al ristorante non servono.
     buildMessage() {
-      const rows = lines.value.map((l) => `${l.qty} × ${l.dish.it}`);
+      // Impaginato per chi legge con difficoltà: un piatto per blocco, staccato da una
+      // riga vuota, quantità in grassetto, portate separate. Gli asterischi sono il
+      // grassetto di WhatsApp.
+      const courses = sections
+        .map((s) => ({ name: s.it, dishes: lines.value.filter((l) => l.section === s.id) }))
+        .filter((c) => c.dishes.length)
+        .flatMap((c) => [`*${c.name}*`, ...c.dishes.map((l) => `• *${l.qty} ×* ${l.dish.it}`)]);
       return [
-        '*Ordine asporto Capodanno*',
-        `Nome: ${order.name}`,
-        '',
-        ...rows,
-        ...(order.notes ? ['', `Note/allergie: ${order.notes}`] : []),
-      ].join('\n');
+        `*Ordine asporto Capodanno*\nNome: *${order.name}*`,
+        ...courses,
+        ...(order.notes ? [`*Note/allergie*\n${order.notes}`] : []),
+      ].join('\n\n');
     },
     submitOrder() {
       if (this.checkDeadline() || !count.value) return;

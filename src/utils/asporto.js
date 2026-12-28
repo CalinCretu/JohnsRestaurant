@@ -31,7 +31,7 @@ function write(storage, value) {
 }
 
 const allDishes = sections.flatMap((s) =>
-  s.dishes.map((dish, i) => ({ id: `${s.id}-${i}`, dish, price: s.price }))
+  s.dishes.map((dish, i) => ({ id: `${s.id}-${i}`, section: s.id, dish, price: s.price }))
 );
 
 const saved = read('localStorage');
