@@ -1,4 +1,5 @@
 <script>
+import TakeawayNotice from './TakeawayNotice.vue';
 import Hero from './Hero.vue';
 import Cards from './Cards.vue';
 import ContactsAndHours from './ContactsAndHours.vue';
@@ -9,6 +10,7 @@ import Testimonials from './Testimonials.vue';
 export default {
   name: 'Home',
   components: {
+    TakeawayNotice,
     Hero,
     Cards,
     ContactsAndHours,
@@ -21,6 +23,7 @@ export default {
 
 <template>
   <div class="home">
+    <TakeawayNotice />
     <Welcome />
     <OurStory />
     <Hero />

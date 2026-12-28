@@ -1,8 +1,7 @@
 <script>
 import menu from '../../data/asporto.json';
+import { ordersClosed } from '../../utils/asporto';
 
-// Ultimo momento utile per ordinare: la sera del 30 dicembre (ora italiana).
-const DEADLINE = new Date('2026-12-30T23:59:59+01:00').getTime();
 const MAX_QTY = 50;
 
 export default {
@@ -13,7 +12,7 @@ export default {
       qty: {}, // { 'primi-2': 3 }
       name: '',
       notes: '',
-      closed: Date.now() > DEADLINE,
+      closed: ordersClosed(),
       sent: false,
       timer: null,
     };
@@ -46,7 +45,7 @@ export default {
       return this.$i18n.locale === 'en' ? o.en : o.it;
     },
     checkDeadline() {
-      this.closed = Date.now() > DEADLINE;
+      this.closed = ordersClosed();
       return this.closed;
     },
     change(id, delta) {
@@ -92,6 +91,7 @@ export default {
         <span>{{ $t('asporto.deadline') }}</span>
         <span>{{ $t('asporto.pickup') }}</span>
       </p>
+      <p v-if="!closed" class="take__allergy">{{ $t('asporto.allergy') }}</p>
     </header>
 
     <p v-if="closed" class="take__closed container-narrow" role="status">{{ $t('asporto.closed') }}</p>
@@ -164,6 +164,14 @@ export default {
     font-size: 1.15rem;
     font-weight: 600;
     color: var(--wine);
+  }
+
+  &__allergy {
+    margin-top: 1.4rem;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--gold);
+    background: #fff;
+    line-height: 1.4;
   }
 
   &__closed {

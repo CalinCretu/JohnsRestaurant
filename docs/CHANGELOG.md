@@ -12,9 +12,11 @@ qui annoterò le modifiche effettuate per tenere traccia del lavoro svolto.
 - Nuova pagina `Takeaway.vue`: il cliente sceglie le porzioni, vede il totale e apre
   WhatsApp con l'ordine già scritto. Nessun dato viene salvato sul sito.
 - Piatti e prezzi in `src/data/asporto.json` (IT/EN), testi in `main.js` sotto `asporto`.
-- Gli ordini si chiudono da soli alla fine del 30 dicembre 2026 (`DEADLINE`).
+- Gli ordini si chiudono da soli alla fine del 30 dicembre 2026 (`src/utils/asporto.js`).
+- Avviso in home (`TakeawayNotice.vue`) che sparisce da solo alla chiusura degli ordini.
+- Nota su allergie e intolleranze in cima alla pagina ordini.
 - Pagina temporanea: `noindex`, fuori dalla sitemap e dal menu di navigazione.
-- Da aggiungere: informativa privacy, partita IVA nel footer, allergeni dei piatti.
+- Da aggiungere: informativa privacy, partita IVA nel footer, allergeni dei piatti (confermati dallo chef).
 
 ---
 
