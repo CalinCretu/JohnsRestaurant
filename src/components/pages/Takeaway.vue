@@ -1,39 +1,16 @@
 <script>
-import menu from '../../data/asporto.json';
-import { ordersClosed } from '../../utils/asporto';
-
-const MAX_QTY = 50;
+import { MAX_QTY, clearOrder, count, lines, order, ordersClosed, sections, total } from '../../utils/asporto';
 
 export default {
   name: 'Takeaway',
-  data() {
-    return {
-      sections: menu.sections,
-      qty: {}, // { 'primi-2': 3 }
-      name: '',
-      notes: '',
-      closed: ordersClosed(),
-      sent: false,
-      timer: null,
-    };
+  setup() {
+    return { sections, order, lines, count, total, clearOrder };
   },
-  computed: {
-    lines() {
-      return this.sections.flatMap((s) =>
-        s.dishes
-          .map((d, i) => ({ id: `${s.id}-${i}`, dish: d, price: s.price }))
-          .filter((l) => this.qty[l.id])
-          .map((l) => ({ ...l, qty: this.qty[l.id], total: this.qty[l.id] * l.price }))
-      );
-    },
-    count() {
-      return this.lines.reduce((n, l) => n + l.qty, 0);
-    },
-    total() {
-      return this.lines.reduce((n, l) => n + l.total, 0);
-    },
+  data() {
+    return { timer: null };
   },
   mounted() {
+    this.checkDeadline();
     // Se la pagina resta aperta oltre il termine, si chiude da sola.
     this.timer = setInterval(this.checkDeadline, 30000);
   },
@@ -45,34 +22,34 @@ export default {
       return this.$i18n.locale === 'en' ? o.en : o.it;
     },
     checkDeadline() {
-      this.closed = ordersClosed();
-      return this.closed;
+      order.closed = ordersClosed();
+      return order.closed;
     },
     change(id, delta) {
-      this.qty[id] = Math.min(MAX_QTY, Math.max(0, (this.qty[id] || 0) + delta));
-      this.sent = false;
+      order.qty[id] = Math.min(MAX_QTY, Math.max(0, (order.qty[id] || 0) + delta));
+      order.sent = false;
     },
     // Il messaggio resta in italiano: lo legge il ristorante, non il cliente.
     // Niente prezzi, totale e orario di ritiro: al ristorante non servono.
     buildMessage() {
-      const rows = this.lines.map((l) => `${l.qty} × ${l.dish.it}`);
+      const rows = lines.value.map((l) => `${l.qty} × ${l.dish.it}`);
       return [
         '*Ordine asporto Capodanno*',
-        `Nome: ${this.name}`,
+        `Nome: ${order.name}`,
         '',
         ...rows,
-        ...(this.notes ? ['', `Note/allergie: ${this.notes}`] : []),
+        ...(order.notes ? ['', `Note/allergie: ${order.notes}`] : []),
       ].join('\n');
     },
     submitOrder() {
-      if (this.checkDeadline() || !this.count) return;
+      if (this.checkDeadline() || !count.value) return;
       const url =
         'https://api.whatsapp.com/send?phone=393408184775&text=' + encodeURIComponent(this.buildMessage());
       const win = window.open(url, '_blank');
       // Nei browser interni (Instagram, Facebook) la nuova scheda può essere bloccata.
       if (win) win.opener = null;
       else window.location.href = url;
-      this.sent = true;
+      order.sent = true;
     },
   },
 };
@@ -89,10 +66,10 @@ export default {
         <span>{{ $t('asporto.deadline') }}</span>
         <span>{{ $t('asporto.pickup') }}</span>
       </p>
-      <p v-if="!closed" class="take__allergy">{{ $t('asporto.allergy') }}</p>
+      <p v-if="!order.closed" class="take__allergy">{{ $t('asporto.allergy') }}</p>
     </header>
 
-    <p v-if="closed" class="take__closed container-narrow" role="status">{{ $t('asporto.closed') }}</p>
+    <p v-if="order.closed" class="take__closed container-narrow" role="status">{{ $t('asporto.closed') }}</p>
 
     <form v-else class="container-narrow" @submit.prevent="submitOrder">
       <fieldset v-for="s in sections" :key="s.id" class="course">
@@ -104,13 +81,13 @@ export default {
           v-for="(d, i) in s.dishes"
           :key="i"
           class="dish"
-          :class="{ 'dish--on': qty[`${s.id}-${i}`] }"
+          :class="{ 'dish--on': order.qty[`${s.id}-${i}`] }"
         >
           <span class="dish__name">{{ label(d) }}</span>
           <div class="qty">
-            <button type="button" class="qty__btn" :disabled="!qty[`${s.id}-${i}`]"
+            <button type="button" class="qty__btn" :disabled="!order.qty[`${s.id}-${i}`]"
               :aria-label="`${$t('asporto.less')}: ${label(d)}`" @click="change(`${s.id}-${i}`, -1)">−</button>
-            <output class="qty__n">{{ qty[`${s.id}-${i}`] || 0 }}</output>
+            <output class="qty__n">{{ order.qty[`${s.id}-${i}`] || 0 }}</output>
             <button type="button" class="qty__btn"
               :aria-label="`${$t('asporto.more')}: ${label(d)}`" @click="change(`${s.id}-${i}`, 1)">+</button>
           </div>
@@ -128,19 +105,14 @@ export default {
         </ul>
 
         <label class="order__label" for="ord-name">{{ $t('asporto.name') }}</label>
-        <input id="ord-name" class="order__input" type="text" v-model.trim="name" autocomplete="name" maxlength="80" required />
+        <input id="ord-name" class="order__input" type="text" v-model.trim="order.name" autocomplete="name" maxlength="80" required />
         <label class="order__label" for="ord-notes">{{ $t('asporto.notes') }}</label>
-        <textarea id="ord-notes" class="order__input" v-model.trim="notes" rows="2" maxlength="400"></textarea>
+        <textarea id="ord-notes" class="order__input" v-model.trim="order.notes" rows="2" maxlength="400"></textarea>
 
         <button class="btn btn--solid order__submit" type="submit" :disabled="!count">{{ $t('asporto.submit') }}</button>
-        <p class="order__hint" role="status">{{ sent ? $t('asporto.sent') : $t('asporto.confirm') }}</p>
+        <p class="order__hint" role="status">{{ order.sent ? $t('asporto.sent') : $t('asporto.confirm') }}</p>
+        <button v-if="count" type="button" class="order__clear" @click="clearOrder">{{ $t('asporto.clear') }}</button>
       </div>
-
-      <!-- Totale sempre visibile mentre si scelgono i piatti -->
-      <a v-if="count" class="bar-total" href="#ordine">
-        <span>{{ $t('asporto.total') }} <strong>{{ total }} €</strong></span>
-        <span class="bar-total__go">{{ $t('asporto.go') }}</span>
-      </a>
     </form>
   </section>
 </template>
@@ -244,7 +216,7 @@ export default {
 
 .qty__btn:focus-visible,
 .order__input:focus-visible,
-.bar-total:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
+.order__clear:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
 
 .order {
   scroll-margin-top: 100px;
@@ -298,25 +270,14 @@ export default {
     &:disabled { opacity: 0.45; cursor: default; transform: none; }
   }
 
+  &__clear {
+    display: block;
+    margin: 0.8rem auto 0;
+    padding: 0.6rem 1rem;
+    color: var(--muted);
+    text-decoration: underline;
+  }
+
   &__hint { margin-top: 1rem; text-align: center; color: var(--muted); line-height: 1.4; }
-}
-
-.bar-total {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 900;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 2rem;
-  padding: 0.9rem 1.2rem calc(0.9rem + env(safe-area-inset-bottom));
-  background: var(--dark);
-  color: #fff;
-  font-size: 1.15rem;
-
-  strong { font-size: 1.35rem; font-variant-numeric: lining-nums; }
-  &__go { border-bottom: 1px solid var(--gold); }
 }
 </style>

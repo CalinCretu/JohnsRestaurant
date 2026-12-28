@@ -10,11 +10,13 @@ qui annoterò le modifiche effettuate per tenere traccia del lavoro svolto.
 ## 2026-12-28 — Pagina ordini d'asporto di Capodanno (`/asporto`)
 
 - Nuova pagina `Takeaway.vue`: il cliente sceglie le porzioni, vede il totale e apre
-  WhatsApp con l'ordine già scritto. Nessun dato viene salvato sul sito.
+  WhatsApp con l'ordine già scritto. Nessun dato viene inviato al sito.
 - Piatti e prezzi in `src/data/asporto.json` (IT/EN), testi in `main.js` sotto `asporto`.
 - Gli ordini si chiudono da soli alla fine del 30 dicembre 2026 (`src/utils/asporto.js`).
 - Avviso in home (`TakeawayNotice.vue`) che sparisce da solo alla chiusura degli ordini.
 - Nota su allergie e intolleranze in cima alla pagina ordini.
+- L'ordine resta quando si cambia pagina (`src/utils/asporto.js`): porzioni in localStorage,
+  nome e note solo in sessionStorage. Barra col totale in tutto il sito (`TakeawayBar.vue`).
 - Pagina temporanea: `noindex`, fuori dalla sitemap e dal menu di navigazione.
 - Da aggiungere: informativa privacy, partita IVA nel footer, allergeni dei piatti (confermati dallo chef).
 

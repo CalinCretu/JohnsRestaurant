@@ -99,6 +99,7 @@ const messages = {
       confirm: "Si aprirà WhatsApp con l'ordine già scritto: premi invio. L'ordine è valido dopo la nostra conferma.",
       sent: "Ci sei quasi: premi invio su WhatsApp. L'ordine è valido dopo la nostra conferma.",
       go: "Vai all'ordine",
+      clear: "Svuota ordine",
       allergy: "Allergie o intolleranze? Chiedici gli allergeni dei piatti su WhatsApp prima di ordinare e segnalale nelle note. La nostra cucina non può garantire al 100% l'assenza di glutine.",
       notice_title: "Capodanno: menù d'asporto",
       notice_cta: "Ordina ora"
@@ -243,6 +244,7 @@ const messages = {
       confirm: "WhatsApp will open with your order ready: press send. The order is valid once we confirm it.",
       sent: "Almost done: press send on WhatsApp. The order is valid once we confirm it.",
       go: "Go to order",
+      clear: "Clear order",
       allergy: "Allergies or intolerances? Ask us about allergens on WhatsApp before ordering and mention them in the notes. We cannot guarantee 100% the absence of gluten.",
       notice_title: "New Year's Eve takeaway menu",
       notice_cta: "Order now"

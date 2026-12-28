@@ -2,6 +2,8 @@
 import AOS from 'aos';
 import Header from './components/Header.vue';
 import Footer from './components/Footer.vue';
+import TakeawayBar from './components/TakeawayBar.vue';
+import { pending } from './utils/asporto';
 import { updateHead } from './utils/head';
 
 export default {
@@ -9,6 +11,10 @@ export default {
   components: {
     Header,
     Footer,
+    TakeawayBar,
+  },
+  setup() {
+    return { pending };
   },
   data() {
     return {
@@ -53,9 +59,10 @@ export default {
   <main class="content">
     <router-view></router-view>
   </main>
-  <footer class="footer no-print">
+  <footer class="footer no-print" :class="{ 'footer--bar': pending }">
     <Footer />
   </footer>
+  <TakeawayBar />
 </template>
 
 <style lang="scss">
@@ -121,6 +128,11 @@ export default {
 .footer {
   background-color: var(--dark);
   color: #d9cdb8;
+
+  // Spazio per la barra dell'ordine, che altrimenti coprirebbe le ultime righe
+  &--bar {
+    padding-bottom: 5rem;
+  }
 }
 
 @media screen and (max-width: 768px) {

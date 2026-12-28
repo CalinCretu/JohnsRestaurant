@@ -69,6 +69,8 @@ const router = createRouter({
     if (savedPosition) {
       // If savedPosition is available, return to that position
       return savedPosition;
+    } else if (to.hash) {
+      return { el: to.hash, top: 100 };
     } else {
       // Otherwise, scroll to the top of the page
       return { top: 0 };
