@@ -6,11 +6,11 @@ export default {
     return {
       menuData,
       sections: [
-        { key: 'antipasti', label: 'Antipasti' },
-        { key: 'primi', label: 'Primi Piatti' },
-        { key: 'secondi', label: 'Secondi Piatti' },
-        { key: 'contorni', label: 'Contorni' },
-        { key: 'dolci', label: 'Dolci' },
+        { key: 'antipasti', label: 'Antipasti', en: 'Starters' },
+        { key: 'primi', label: 'Primi Piatti', en: 'First Courses' },
+        { key: 'secondi', label: 'Secondi Piatti', en: 'Main Courses' },
+        { key: 'contorni', label: 'Contorni', en: 'Side Dishes' },
+        { key: 'dolci', label: 'Dolci', en: 'Desserts' },
       ],
     };
   },
@@ -22,7 +22,7 @@ export default {
     <!-- Intestazione pagina -->
     <header class="menu__head" data-aos="fade-up">
       <p class="eyebrow">John's Restaurant</p>
-      <h1 class="menu__title">Menù</h1>
+      <h1 class="menu__title">{{ $t('cards.menu') }}</h1>
       <hr class="rule menu__rule" />
       <p class="menu__intro">{{ $t('menu.paragraph') }}</p>
       <div class="menu__celiac">
@@ -43,7 +43,7 @@ export default {
         <!-- Titolo + primo piatto restano sempre insieme: in stampa il titolo
              non si separa mai dai suoi piatti (es. "Dolci") -->
         <div class="course__lead">
-          <h2 class="course__title">{{ sec.label }}</h2>
+          <h2 class="course__title">{{ $i18n.locale === 'en' ? sec.en : sec.label }}</h2>
           <ul class="course__list">
             <li class="dish dishes-print">
               <div class="dish__info name-desc-print">

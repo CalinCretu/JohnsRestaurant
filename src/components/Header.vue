@@ -19,14 +19,18 @@ export default {
       else window.removeEventListener('keydown', this.onKey);
     },
   },
+  computed: {
+    // Stessa pagina nell'altra lingua. È un link vero: lo seguono anche i motori di ricerca.
+    otherLang() {
+      const name = this.$route.name === 'notfound' ? 'home' : this.$route.name || 'home';
+      return { name, params: { lang: this.$i18n.locale === 'it' ? 'en' : '' } };
+    },
+  },
   unmounted() {
     document.body.style.overflow = '';
     window.removeEventListener('keydown', this.onKey);
   },
   methods: {
-    toggleLanguage() {
-      this.$i18n.locale = this.$i18n.locale === 'it' ? 'en' : 'it';
-    },
     openModal() {
       this.isModalOpen = true;
     },
@@ -66,7 +70,7 @@ export default {
       <a class="bar__icon" href="https://www.facebook.com/johnpatersonchef/" target="_blank" rel="noopener" aria-label="Facebook">
         <font-awesome-icon icon="fa-brands fa-square-facebook" />
       </a>
-      <button class="bar__lang" @click="toggleLanguage">{{ $i18n.locale === 'it' ? 'ITA' : 'ENG' }}</button>
+      <router-link class="bar__lang" :to="otherLang" :hreflang="$i18n.locale === 'it' ? 'en' : 'it'" :aria-label="$i18n.locale === 'it' ? 'English version' : 'Versione italiana'">{{ $i18n.locale === 'it' ? 'ITA' : 'ENG' }}</router-link>
       <a class="bar__login" href="/admin/index.html" title="Gestione menù (area riservata)">Login</a>
     </div>
 
@@ -100,7 +104,7 @@ export default {
             <router-link class="m-menu__cta" :to="{ name: 'contacts' }" @click="closeModal">
               {{ $t('buttons.prenotazioni') }}
             </router-link>
-            <button class="m-menu__lang" @click="toggleLanguage">{{ $i18n.locale === 'it' ? 'ITALIANO' : 'ENGLISH' }}</button>
+            <router-link class="m-menu__lang" :to="otherLang" :hreflang="$i18n.locale === 'it' ? 'en' : 'it'" :aria-label="$i18n.locale === 'it' ? 'English version' : 'Versione italiana'">{{ $i18n.locale === 'it' ? 'ITALIANO' : 'ENGLISH' }}</router-link>
             <a class="m-menu__login" href="/admin/index.html" @click="closeModal">Login</a>
           </div>
         </aside>

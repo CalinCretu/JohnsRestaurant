@@ -12,7 +12,9 @@ import vue from '@vitejs/plugin-vue'
 import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vitejs.dev/config/
-export default defineConfig({
+export default defineConfig(({ ssrBuild }) => ({
+  build: { manifest: ssrBuild ? false : 'manifest.json', copyPublicDir: !ssrBuild },
+  ssr: { noExternal: true },
   plugins: [
     vue(),
     VitePWA({
@@ -34,10 +36,16 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // Non dirottare /admin (pannello Decap statico) sulla SPA
-        navigateFallbackDenylist: [/^\/admin/],
-        globPatterns: ['**/*.{js,css,html,woff2}'],
+        // Ogni pagina ha il suo HTML: si chiede sempre alla rete, e solo se manca la
+        // connessione si usa l'ultima copia vista. Così gli aggiornamenti si vedono subito.
+        navigateFallback: null,
+        globPatterns: ['**/*.{js,css,woff2}'],
         runtimeCaching: [
+          {
+            urlPattern: ({ request, url }) => request.mode === 'navigate' && !url.pathname.startsWith('/admin'),
+            handler: 'NetworkFirst',
+            options: { cacheName: 'pages', expiration: { maxEntries: 30 } },
+          },
           {
             urlPattern: ({ request }) => request.destination === 'image',
             handler: 'CacheFirst',
@@ -50,4 +58,4 @@ export default defineConfig({
       },
     }),
   ],
-})
+}))

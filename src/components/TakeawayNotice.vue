@@ -5,7 +5,8 @@ export default {
   name: 'TakeawayNotice',
   data() {
     // Scaduto il termine degli ordini l'avviso sparisce da solo.
-    return { visible: !ordersClosed() };
+    // Nell'HTML generato non c'è: resterebbe visibile ai motori anche dopo la scadenza.
+    return { visible: !import.meta.env.SSR && !ordersClosed() };
   },
 };
 </script>

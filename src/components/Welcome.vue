@@ -10,7 +10,7 @@ export default {
     <div class="hero__overlay" aria-hidden="true"></div>
 
     <div class="hero__inner" data-aos="fade-up">
-      <p class="hero__eyebrow">Todi · Umbria</p>
+      <p class="hero__eyebrow">{{ $t('benvenuti.place') }}</p>
       <h1 class="hero__title">John's Restaurant</h1>
       <div class="hero__rule"></div>
       <p class="hero__subtitle">{{ $t('benvenuti.title') }}</p>

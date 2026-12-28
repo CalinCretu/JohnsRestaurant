@@ -1,0 +1,20 @@
+{
+  "it": [
+    { "q": "Dove si trova John's Restaurant?", "a": "In Via Altobello Chiaravalle 88, 06059 Todi, in provincia di Perugia (Umbria)." },
+    { "q": "Quali sono gli orari di apertura?", "a": "Siamo aperti da martedì a domenica, a pranzo dalle 12:30 alle 14:30 e a cena dalle 19:30 alle 21:30. Il lunedì siamo chiusi." },
+    { "q": "Come si prenota un tavolo?", "a": "Con il modulo in questa pagina, che apre WhatsApp con la richiesta già scritta, oppure telefonando al 340 8184775 o allo 075 8506684." },
+    { "q": "Che cucina proponete?", "a": "Cucina umbra e italiana dello chef John Paterson, con molti piatti al tartufo: cacio e pepe con tartufo, cuori ripieni di burrata al tartufo, tagliolini al tartufo nero di Norcia." },
+    { "q": "Si parla inglese?", "a": "Sì. Lo chef John Paterson ha iniziato a cucinare in Cumbria, in Inghilterra, ha lavorato quindici anni a Londra e dal 2000 cucina in Umbria." },
+    { "q": "Fate corsi di cucina a Todi?", "a": "Sì, con tre formule: giornata di cucina per gruppi superiori a 8 persone (100 € a persona), corso esclusivo per 1 o 2 persone (150 € a persona) e pranzo con amici da 4 persone (200 € a persona)." },
+    { "q": "Come gestite allergie e celiachia?", "a": "Segnalateci allergie e intolleranze al momento della prenotazione o dell'ordine. La nostra cucina non può garantire al 100% l'assenza di glutine." }
+  ],
+  "en": [
+    { "q": "Where is John's Restaurant?", "a": "At Via Altobello Chiaravalle 88, 06059 Todi, in the province of Perugia, Umbria, Italy." },
+    { "q": "What are the opening hours?", "a": "We are open Tuesday to Sunday, for lunch from 12:30 to 14:30 and for dinner from 19:30 to 21:30. We are closed on Monday." },
+    { "q": "How do I book a table?", "a": "Use the form on this page, which opens WhatsApp with your request ready to send, or call +39 340 8184775 or +39 075 8506684." },
+    { "q": "What kind of food do you serve?", "a": "Umbrian and Italian cooking by Chef John Paterson, with many truffle dishes: cacio e pepe with truffle, heart-shaped ravioli filled with burrata in truffle sauce, tagliolini with black Norcia truffle." },
+    { "q": "Do you speak English?", "a": "Yes. Chef John Paterson started cooking in Cumbria, England, worked in London for fifteen years and has been cooking in Umbria since 2000." },
+    { "q": "Do you offer cooking classes in Todi?", "a": "Yes, in three formats: a cooking day for groups of 8 or more (€100 per person), an exclusive class for 1 or 2 people (€150 per person) and lunch with friends for at least 4 people (€200 per person)." },
+    { "q": "How do you handle allergies and coeliac disease?", "a": "Please tell us about allergies and intolerances when you book or order. We cannot guarantee 100% the absence of gluten." }
+  ]
+}

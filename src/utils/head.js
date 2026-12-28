@@ -1,66 +1,70 @@
-// Aggiornamento di <head> a ogni cambio pagina e a ogni cambio lingua.
-//
-// In una single-page application il markup di index.html resta quello della home:
-// senza questo, /menu, /vini e /school mostrerebbero tutti titolo e descrizione
-// della home, sia nei risultati di ricerca sia nell'anteprima dei link condivisi.
+// Titolo, descrizione, canonical, lingue alternative e tag social di ogni pagina.
+// Usato sia durante la build (l'HTML nasce già completo) sia nel browser a ogni
+// cambio pagina o lingua.
 
 export const SITE_URL = 'https://johnpatersontodi.com'
 
-/** Crea il tag se non esiste, poi ne aggiorna il contenuto. */
-function setMeta(selector, attrs, content) {
-  let el = document.head.querySelector(selector)
-  if (!el) {
-    el = document.createElement('meta')
-    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v))
-    document.head.appendChild(el)
+// Pagine da generare durante la build. "index: false" = fuori da sitemap e motori.
+export const PAGES = [
+  { path: '/' },
+  { path: '/menu' },
+  { path: '/vini' },
+  { path: '/specialmenus' },
+  { path: '/school' },
+  { path: '/contacts' },
+  { path: '/asporto', index: false },
+]
+
+export const localizedPath = (path, locale) =>
+  locale === 'en' ? '/en' + (path === '/' ? '' : path) : path
+
+export function headData(route, t, locale) {
+  const base = route.path.replace(/^\/en(?=\/|$)/, '').replace(/\/$/, '') || '/'
+  const found = route.name !== 'notfound'
+  return {
+    locale,
+    title: t(route.meta?.titleKey || 'seo.home_title'),
+    description: t(route.meta?.descKey || 'seo.home_desc'),
+    // La 404 e le pagine temporanee non devono finire nell'indice.
+    robots: route.meta?.noindex ? 'noindex, follow' : 'index, follow',
+    url: SITE_URL + localizedPath(base, locale),
+    ogLocale: locale === 'it' ? 'it_IT' : 'en_GB',
+    alternates: found
+      ? [
+          { lang: 'it', href: SITE_URL + localizedPath(base, 'it') },
+          { lang: 'en', href: SITE_URL + localizedPath(base, 'en') },
+          { lang: 'x-default', href: SITE_URL + localizedPath(base, 'it') },
+        ]
+      : [],
   }
-  el.setAttribute('content', content)
 }
 
-function setCanonical(href) {
-  let el = document.head.querySelector('link[rel="canonical"]')
-  if (!el) {
-    el = document.createElement('link')
-    el.setAttribute('rel', 'canonical')
-    document.head.appendChild(el)
-  }
-  el.setAttribute('href', href)
+/** Elenco dei tag: [nome del tag, attributi]. */
+export function headTags(h) {
+  const meta = (key, name, content) => ['meta', { [key]: name, content }]
+  return [
+    meta('name', 'description', h.description),
+    meta('name', 'robots', h.robots),
+    ['link', { rel: 'canonical', href: h.url }],
+    ...h.alternates.map((a) => ['link', { rel: 'alternate', hreflang: a.lang, href: a.href }]),
+    meta('property', 'og:title', h.title),
+    meta('property', 'og:description', h.description),
+    meta('property', 'og:url', h.url),
+    meta('property', 'og:locale', h.ogLocale),
+    meta('name', 'twitter:title', h.title),
+    meta('name', 'twitter:description', h.description),
+  ]
 }
 
-/**
- * @param {object} route  rotta attiva (usa route.meta.titleKey / descKey)
- * @param {function} t    funzione di traduzione ($t del componente)
- * @param {string} locale lingua attiva ('it' | 'en')
- */
 export function updateHead(route, t, locale) {
-  const titleKey = route?.meta?.titleKey || 'seo.home_title'
-  const descKey = route?.meta?.descKey || 'seo.home_desc'
-  const title = t(titleKey)
-  const description = t(descKey)
-  const url = SITE_URL + (route.path === '/' ? '/' : route.path)
-
-  document.title = title
-  // L'attributo lang deve seguire la lingua scelta: conta per i motori di
-  // ricerca e per la pronuncia degli screen reader.
+  const h = headData(route, t, locale)
+  document.title = h.title
   document.documentElement.setAttribute('lang', locale)
-
-  setMeta('meta[name="description"]', { name: 'description' }, description)
-  setCanonical(url)
-
-  // La 404 non deve finire nell'indice: l'URL non esiste, ma il server della SPA
-  // risponde comunque 200 e senza questo Google potrebbe indicizzarla.
-  // Il valore viene riscritto a ogni cambio pagina, non serve rimuovere il tag.
-  setMeta(
-    'meta[name="robots"]',
-    { name: 'robots' },
-    route?.meta?.noindex ? 'noindex, follow' : 'index, follow'
-  )
-
-  setMeta('meta[property="og:title"]', { property: 'og:title' }, title)
-  setMeta('meta[property="og:description"]', { property: 'og:description' }, description)
-  setMeta('meta[property="og:url"]', { property: 'og:url' }, url)
-  setMeta('meta[property="og:locale"]', { property: 'og:locale' }, locale === 'it' ? 'it_IT' : 'en_GB')
-
-  setMeta('meta[name="twitter:title"]', { name: 'twitter:title' }, title)
-  setMeta('meta[name="twitter:description"]', { name: 'twitter:description' }, description)
+  document.head.querySelectorAll('[data-seo]').forEach((el) => el.remove())
+  headTags(h).forEach(([tag, attrs]) => {
+    const el = document.createElement(tag)
+    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v))
+    el.setAttribute('data-seo', '')
+    document.head.appendChild(el)
+  })
 }

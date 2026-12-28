@@ -7,6 +7,21 @@ qui annoterò le modifiche effettuate per tenere traccia del lavoro svolto.
 
 <!-- Le voci più recenti vanno in cima -->
 
+## 2026-12-28 — SEO e visibilità nelle AI
+
+- Ogni pagina è ora un file HTML completo, generato dalla build (`scripts/prerender.mjs`):
+  testi, titolo, canonical e anteprima si leggono anche senza JavaScript.
+- Pagine in inglese con indirizzo proprio (`/en`, `/en/menu`, `/en/school`…) e `hreflang`.
+- Gli indirizzi inesistenti rispondono con un vero errore 404.
+- Dati strutturati (`src/utils/schema.js`): indirizzo, orari, menù, corsi di cucina, FAQ.
+- Indirizzo e recapiti in `src/data/business.json`, domande frequenti in `src/data/faq.json`.
+- `sitemap.xml` e `llms.txt` generati dalla build. Testi spostati da `main.js` a `src/i18n.js`.
+- Nei testi di `i18n.js` non usare il simbolo "|": la libreria lo legge come plurale.
+- Service worker: le pagine si chiedono prima alla rete, così gli aggiornamenti si vedono subito.
+- Corretti i refusi inglesi del menù.
+
+---
+
 ## 2026-12-28 — Pagina ordini d'asporto di Capodanno (`/asporto`)
 
 - Nuova pagina `Takeaway.vue`: il cliente sceglie le porzioni, vede il totale e apre

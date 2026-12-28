@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from "vue-router";
+import { createRouter } from "vue-router";
 import Home from './components/Home.vue';
 // Le pagine interne si caricano solo quando servono: chi apre la home non
 // scarica anche menu, vini, scuola e la galleria dei menu speciali.
@@ -11,51 +11,58 @@ const Takeaway = () => import('./components/pages/Takeaway.vue');
 const NotFound = () => import('./components/pages/NotFound.vue');
 
 
-const router = createRouter({
-  history: createWebHistory(),
+const createSiteRouter = (history) => createRouter({
+  history,
   routes: [
     {
-      path: '/',
-      name: 'home',
-      component: Home,
-      meta: { titleKey: 'seo.home_title', descKey: 'seo.home_desc' },
-    },
-    {
-      path: '/menu',
-      name: 'menu',
-      component: Menu,
-      meta: { titleKey: 'seo.menu_title', descKey: 'seo.menu_desc' },
-    },
-    {
-      path: '/vini',
-      name: 'vini',
-      component: Vini,
-      meta: { titleKey: 'seo.vini_title', descKey: 'seo.vini_desc' },
-    },
-    {
-      path: '/specialmenus',
-      name: 'specialmenus',
-      component: SpecialMenus,
-      meta: { titleKey: 'seo.speciali_title', descKey: 'seo.speciali_desc' },
-    },
-    {
-      path: '/school',
-      name: 'school',
-      component: School,
-      meta: { titleKey: 'seo.school_title', descKey: 'seo.school_desc' },
-    },
-    {
-      path: '/contacts',
-      name: 'contacts',
-      component: Contacts,
-      meta: { titleKey: 'seo.contacts_title', descKey: 'seo.contacts_desc' },
-    },
-    {
-      // Pagina temporanea per Capodanno 2026: raggiunta da link diretto, non indicizzata.
-      path: '/asporto',
-      name: 'takeaway',
-      component: Takeaway,
-      meta: { titleKey: 'seo.asporto_title', descKey: 'seo.asporto_desc', noindex: true },
+      // Prefisso facoltativo: /menu in italiano, /en/menu in inglese.
+      // I link per nome ({ name: 'menu' }) mantengono da soli la lingua corrente.
+      path: '/:lang(en)?',
+      children: [
+        {
+          path: '',
+          name: 'home',
+          component: Home,
+          meta: { titleKey: 'seo.home_title', descKey: 'seo.home_desc' },
+        },
+        {
+          path: 'menu',
+          name: 'menu',
+          component: Menu,
+          meta: { titleKey: 'seo.menu_title', descKey: 'seo.menu_desc' },
+        },
+        {
+          path: 'vini',
+          name: 'vini',
+          component: Vini,
+          meta: { titleKey: 'seo.vini_title', descKey: 'seo.vini_desc' },
+        },
+        {
+          path: 'specialmenus',
+          name: 'specialmenus',
+          component: SpecialMenus,
+          meta: { titleKey: 'seo.speciali_title', descKey: 'seo.speciali_desc' },
+        },
+        {
+          path: 'school',
+          name: 'school',
+          component: School,
+          meta: { titleKey: 'seo.school_title', descKey: 'seo.school_desc' },
+        },
+        {
+          path: 'contacts',
+          name: 'contacts',
+          component: Contacts,
+          meta: { titleKey: 'seo.contacts_title', descKey: 'seo.contacts_desc' },
+        },
+        {
+          // Pagina temporanea per Capodanno 2026: raggiunta da link diretto, non indicizzata.
+          path: 'asporto',
+          name: 'takeaway',
+          component: Takeaway,
+          meta: { titleKey: 'seo.asporto_title', descKey: 'seo.asporto_desc', noindex: true },
+        },
+      ],
     },
     {
       // Catch-all: pagina 404
@@ -78,4 +85,4 @@ const router = createRouter({
   }
 })
 
-export { router };
+export { createSiteRouter };

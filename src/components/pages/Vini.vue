@@ -40,7 +40,7 @@ export default {
   <div class="wine" v-if="viniData">
     <header class="wine__head" data-aos="fade-up">
       <p class="eyebrow">{{ $t('header.vini') }}</p>
-      <h1 class="wine__title">Lista dei Vini</h1>
+      <h1 class="wine__title">{{ $i18n.locale === 'en' ? 'Wine List' : 'Lista dei Vini' }}</h1>
       <hr class="rule wine__rule" />
     </header>
 
