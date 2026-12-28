@@ -7,6 +7,17 @@ qui annoterò le modifiche effettuate per tenere traccia del lavoro svolto.
 
 <!-- Le voci più recenti vanno in cima -->
 
+## 2026-12-28 — Pagina ordini d'asporto di Capodanno (`/asporto`)
+
+- Nuova pagina `Takeaway.vue`: il cliente sceglie le porzioni, vede il totale e apre
+  WhatsApp con l'ordine già scritto. Nessun dato viene salvato sul sito.
+- Piatti e prezzi in `src/data/asporto.json` (IT/EN), testi in `main.js` sotto `asporto`.
+- Gli ordini si chiudono da soli alla fine del 30 dicembre 2026 (`DEADLINE`).
+- Pagina temporanea: `noindex`, fuori dalla sitemap e dal menu di navigazione.
+- Da aggiungere: informativa privacy, partita IVA nel footer, allergeni dei piatti.
+
+---
+
 ## 2026-09-03 — Immagini WebP, SEO per pagina, form di prenotazione
 
 **Immagini convertite in WebP (`scripts/optimize-images.mjs`)**

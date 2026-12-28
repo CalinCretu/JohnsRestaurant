@@ -30,6 +30,8 @@ const messages = {
       school_desc: "Lezioni di cucina a Todi con lo Chef John Paterson: corsi per gruppi, per due persone o tra amici, con degustazione dei piatti preparati.",
       contacts_title: "Contatti e prenotazioni · John's Restaurant, Todi",
       contacts_desc: "Prenota un tavolo da John's Restaurant a Todi: modulo di prenotazione via WhatsApp, telefono, email, indirizzo e mappa.",
+      asporto_title: "Menù d'asporto di Capodanno · John's Restaurant, Todi",
+      asporto_desc: "Componi il tuo Capodanno: scegli i piatti e ordina su WhatsApp entro la sera del 30 dicembre. Ritiro il 31 dicembre dalle 18:00 alle 19:00.",
       notfound_title: "Pagina non trovata · John's Restaurant, Todi",
       notfound_desc: "La pagina che cerchi non esiste o è stata spostata. Torna alla home di John's Restaurant, Todi."
     },
@@ -78,6 +80,25 @@ const messages = {
       guests_ph: "Es. 2",
       submit: "Prenota",
       sent: "Ti abbiamo reindirizzato su WhatsApp per completare la prenotazione. A presto!"
+    },
+    asporto: {
+      eyebrow: "Menù d'asporto",
+      title: "Componi il tuo Capodanno",
+      lead: "Scegli i piatti e le porzioni, poi invia l'ordine su WhatsApp.",
+      deadline: "Ordini entro la sera del 30 dicembre",
+      pickup: "Ritiro il 31 dicembre dalle 18:00 alle 19:00",
+      closed: "Gli ordini per l'asporto di Capodanno sono chiusi. Grazie e buon anno!",
+      less: "Togli una porzione",
+      more: "Aggiungi una porzione",
+      your_order: "Il tuo ordine",
+      empty: "Non hai ancora scelto nessun piatto.",
+      total: "Totale",
+      name: "Nome e cognome",
+      notes: "Note o allergie (facoltativo)",
+      submit: "Invia ordine su WhatsApp",
+      confirm: "Si aprirà WhatsApp con l'ordine già scritto: premi invio. L'ordine è valido dopo la nostra conferma.",
+      sent: "Ci sei quasi: premi invio su WhatsApp. L'ordine è valido dopo la nostra conferma.",
+      go: "Vai all'ordine"
     },
     contatti: {
       title: "Contatti"
@@ -150,6 +171,8 @@ const messages = {
       school_desc: "Cooking lessons in Todi with Chef John Paterson: courses for groups, for two, or among friends, with a tasting of the dishes prepared.",
       contacts_title: "Contacts and bookings · John's Restaurant, Todi",
       contacts_desc: "Book a table at John's Restaurant in Todi: booking form via WhatsApp, phone, email, address and map.",
+      asporto_title: "New Year's Eve takeaway · John's Restaurant, Todi",
+      asporto_desc: "Choose your dishes and order on WhatsApp by the evening of 30 December. Collection on 31 December from 18:00 to 19:00.",
       notfound_title: "Page not found · John's Restaurant, Todi",
       notfound_desc: "The page you are looking for does not exist or has been moved. Go back to the John's Restaurant home page, Todi."
     },
@@ -198,6 +221,25 @@ const messages = {
       guests_ph: "e.g. 2",
       submit: "Book",
       sent: "We have redirected you to WhatsApp to complete your booking. See you soon!"
+    },
+    asporto: {
+      eyebrow: "Takeaway menu",
+      title: "Create your New Year's Eve",
+      lead: "Choose your dishes and portions, then send the order on WhatsApp.",
+      deadline: "Order by the evening of 30 December",
+      pickup: "Collection on 31 December from 18:00 to 19:00",
+      closed: "New Year's Eve takeaway orders are now closed. Thank you and happy New Year!",
+      less: "Remove one portion",
+      more: "Add one portion",
+      your_order: "Your order",
+      empty: "You have not chosen any dishes yet.",
+      total: "Total",
+      name: "Full name",
+      notes: "Notes or allergies (optional)",
+      submit: "Send order on WhatsApp",
+      confirm: "WhatsApp will open with your order ready: press send. The order is valid once we confirm it.",
+      sent: "Almost done: press send on WhatsApp. The order is valid once we confirm it.",
+      go: "Go to order"
     },
     contatti: {
       title: "Contacts"

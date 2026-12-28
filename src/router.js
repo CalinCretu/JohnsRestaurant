@@ -7,6 +7,7 @@ const Vini = () => import('./components/pages/Vini.vue');
 const SpecialMenus = () => import('./components/pages/SpecialMenus.vue');
 const School = () => import('./components/pages/School.vue');
 const Contacts = () => import('./components/pages/Contacts.vue');
+const Takeaway = () => import('./components/pages/Takeaway.vue');
 const NotFound = () => import('./components/pages/NotFound.vue');
 
 
@@ -48,6 +49,13 @@ const router = createRouter({
       name: 'contacts',
       component: Contacts,
       meta: { titleKey: 'seo.contacts_title', descKey: 'seo.contacts_desc' },
+    },
+    {
+      // Pagina temporanea per Capodanno 2026: raggiunta da link diretto, non indicizzata.
+      path: '/asporto',
+      name: 'takeaway',
+      component: Takeaway,
+      meta: { titleKey: 'seo.asporto_title', descKey: 'seo.asporto_desc', noindex: true },
     },
     {
       // Catch-all: pagina 404

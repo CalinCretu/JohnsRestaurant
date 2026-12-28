@@ -1,0 +1,44 @@
+{
+  "sections": [
+    {
+      "id": "antipasti", "it": "Antipasti", "en": "Starters", "price": 15,
+      "dishes": [
+        { "it": "Salmone marinato alla barbabietola e finocchio con panna cotta all'avocado", "en": "Beetroot and fennel cured salmon with avocado panna cotta" },
+        { "it": "Cannolo di ricotta e tartufo con pomodorini confit", "en": "Ricotta and truffle cannolo with confit cherry tomatoes" },
+        { "it": "Involtino di salmone affumicato, rucola, salsa tonnata e peperoni in agrodolce", "en": "Smoked salmon roll with rocket, tuna sauce and sweet-and-sour peppers" },
+        { "it": "Paté di fegato di pollo, marmellata di cipolla, arance e aceto balsamico", "en": "Chicken liver pâté, onion marmalade, oranges and balsamic vinegar" },
+        { "it": "Insalata di polpo, gamberetti e ceci", "en": "Octopus, shrimp and chickpea salad" }
+      ]
+    },
+    {
+      "id": "primi", "it": "Primi", "en": "First courses", "price": 15,
+      "dishes": [
+        { "it": "Tagliolini cacio e pepe e tartufo", "en": "Tagliolini with cheese, pepper and truffle" },
+        { "it": "Ravioli cuore di burrata con crema di tartufo e Parmigiano", "en": "Heart-shaped ravioli filled with burrata, truffle and Parmesan cream" },
+        { "it": "Gnocchi in salsa rosa con pinoli e tartufo", "en": "Gnocchi in pink sauce with pine nuts and truffle" },
+        { "it": "Lasagne ai frutti di mare", "en": "Seafood lasagne" },
+        { "it": "Lasagne ai funghi porcini e salsiccia", "en": "Porcini mushroom and sausage lasagne" }
+      ]
+    },
+    {
+      "id": "secondi", "it": "Secondi", "en": "Main courses", "price": 20,
+      "dishes": [
+        { "it": "Spigola arrosto", "en": "Roast sea bass" },
+        { "it": "Rollè di tacchino con funghi porcini e salvia", "en": "Turkey roulade with porcini mushrooms and sage" },
+        { "it": "Scottadito di agnello", "en": "Grilled lamb chops" },
+        { "it": "Maialino con castagne, prugne e arance", "en": "Suckling pig with chestnuts, plums and oranges" },
+        { "it": "Brasato di manzo al tartufo", "en": "Braised beef with truffle" }
+      ]
+    },
+    {
+      "id": "dolci", "it": "Dolci", "en": "Desserts", "price": 5,
+      "dishes": [
+        { "it": "Tiramisù", "en": "Tiramisù" },
+        { "it": "Torta al cioccolato fondente", "en": "Dark chocolate cake" },
+        { "it": "Cheesecake al cioccolato bianco e fiori d'arancio", "en": "White chocolate and orange blossom cheesecake" },
+        { "it": "Panna cotta ai frutti di bosco", "en": "Panna cotta with mixed berries" },
+        { "it": "Pera cotta al Sagrantino con crema chantilly", "en": "Pear poached in Sagrantino wine with chantilly cream" }
+      ]
+    }
+  ]
+}
