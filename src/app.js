@@ -16,7 +16,9 @@ export function createSite(factory) {
   const router = createSiteRouter(import.meta.env.SSR ? createMemoryHistory() : createWebHistory())
   // La lingua dipende dall'indirizzo: /menu è italiano, /en/menu è inglese.
   router.beforeEach((to) => {
-    i18n.global.locale = to.params.lang === 'en' ? 'en' : 'it'
+    // /menu.html e /index.html sono gli stessi file di /menu e /
+    if (/\.html$/.test(to.path)) return { path: to.path.replace(/(\/index)?\.html$/, '') || '/', replace: true }
+    i18n.global.locale = /^\/en(\/|$)/.test(to.path) ? 'en' : 'it'
   })
   const app = factory(App).use(router).use(i18n).component('font-awesome-icon', FontAwesomeIcon)
   return { app, router, i18n }

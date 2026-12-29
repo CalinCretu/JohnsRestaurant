@@ -1,8 +1,10 @@
 <script>
 import business from '../../data/business.json';
 import faq from '../../data/faq.json';
+import FaqList from '../FaqList.vue';
 
 export default {
+  components: { FaqList },
   name: 'Contacts',
   data() {
     return {
@@ -115,25 +117,20 @@ Grazie!`;
       </address>
       <h2>{{ $t('orari.title') }}</h2>
       <p>{{ $t('orari.days') }}: 12:30 – 14:30 · 19:30 – 21:30<br />{{ $t('orari.paragraph') }}</p>
+      <p><strong>{{ $t('contatti.english') }}</strong></p>
     </div>
 
     <div class="reserve__map" data-aos="fade-up">
       <iframe
         src="https://maps.google.com/maps?q=42.7835275,12.4260127&z=16&hl=it&output=embed"
-        title="Mappa: John's Restaurant, Todi"
+        :title="$t('mappe.title') + ': John\'s Restaurant, Todi'"
         loading="lazy"
         referrerpolicy="no-referrer-when-downgrade"
         allowfullscreen
       ></iframe>
     </div>
 
-    <div class="reserve__faq">
-      <h2>{{ $t('contatti.faq') }}</h2>
-      <section v-for="f in faq[$i18n.locale]" :key="f.q">
-        <h3>{{ f.q }}</h3>
-        <p>{{ f.a }}</p>
-      </section>
-    </div>
+    <FaqList :items="faq[$i18n.locale]" />
   </section>
 </template>
 
@@ -169,14 +166,6 @@ Grazie!`;
     h2 { font-size: 1.8rem; margin: 1.4rem 0 0.4rem; }
     address { font-style: normal; }
     a { text-decoration: underline; text-decoration-color: var(--gold); }
-  }
-
-  &__faq {
-    width: min(760px, 100%);
-
-    > h2 { font-size: clamp(2rem, 5vw, 2.8rem); text-align: center; margin-bottom: 1rem; }
-    section { padding: 1.1rem 0; border-top: 1px solid var(--line); }
-    h3 { font-size: 1.5rem; margin-bottom: 0.3rem; }
   }
 
   &__card {

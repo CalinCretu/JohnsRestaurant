@@ -1,0 +1,38 @@
+{
+  "it": [
+    {
+      "q": "Dove mangiare il tartufo a Todi?",
+      "a": "Da John's Restaurant, in Via Altobello Chiaravalle 88. Nel menù trovi primi e secondi al tartufo, tra cui cacio e pepe con tartufo, tagliolini al tartufo nero di Norcia, cuori ripieni di burrata al tartufo e tagliata al tartufo."
+    },
+    {
+      "q": "Qual è il piatto al tartufo più conosciuto?",
+      "a": "La nostra cacio e pepe con tartufo: tagliolini con tartufo nero, pepe nero e pecorino. È uno dei piatti più citati nelle recensioni dei nostri ospiti."
+    },
+    {
+      "q": "Quanto costano i piatti al tartufo?",
+      "a": "Nel menù attuale vanno da {min} € a {max} €. Li trovi tutti in questa pagina."
+    },
+    {
+      "q": "Bisogna prenotare?",
+      "a": "È consigliato, soprattutto nel fine settimana. Si prenota dal sito con WhatsApp oppure al 340 8184775."
+    }
+  ],
+  "en": [
+    {
+      "q": "Where can I eat truffles in Todi?",
+      "a": "At John's Restaurant, Via Altobello Chiaravalle 88. The menu includes truffle pasta and main courses: cacio e pepe with truffle, tagliolini with black Norcia truffle, heart-shaped ravioli filled with burrata in truffle sauce, and sliced steak with truffle."
+    },
+    {
+      "q": "What is the best-known truffle dish?",
+      "a": "Our cacio e pepe with truffle: tagliolini with black truffle, black pepper and sheep's cheese. It is one of the dishes guests mention most in their reviews."
+    },
+    {
+      "q": "How much do truffle dishes cost?",
+      "a": "On the current menu they range from €{min} to €{max}. They are all listed on this page."
+    },
+    {
+      "q": "Do I need to book?",
+      "a": "We recommend it, especially at weekends. Book on this website through WhatsApp or call +39 340 8184775."
+    }
+  ]
+}

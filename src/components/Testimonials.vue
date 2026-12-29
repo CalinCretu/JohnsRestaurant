@@ -65,7 +65,7 @@ export default {
       >
         <SwiperSlide v-for="(r, i) in reviews" :key="i">
           <figure class="quote">
-            <div class="quote__stars" aria-label="5 stelle su 5">★★★★★</div>
+            <div class="quote__stars" :aria-label="$i18n.locale === 'en' ? '5 stars out of 5' : '5 stelle su 5'">★★★★★</div>
             <blockquote class="quote__text">{{ r.text }}</blockquote>
             <figcaption class="quote__author">— {{ r.author }}</figcaption>
           </figure>

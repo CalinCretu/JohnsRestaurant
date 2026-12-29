@@ -10,7 +10,9 @@ export const PAGES = [
   { path: '/menu' },
   { path: '/vini' },
   { path: '/specialmenus' },
+  { path: '/tartufo' },
   { path: '/school' },
+  { path: '/gruppi' },
   { path: '/contacts' },
   { path: '/asporto', index: false },
 ]
@@ -28,6 +30,7 @@ export function headData(route, t, locale) {
     // La 404 e le pagine temporanee non devono finire nell'indice.
     robots: route.meta?.noindex ? 'noindex, follow' : 'index, follow',
     url: SITE_URL + localizedPath(base, locale),
+    image: SITE_URL + '/imgs/' + (route.meta?.image || 'og-image.jpg'),
     ogLocale: locale === 'it' ? 'it_IT' : 'en_GB',
     alternates: found
       ? [
@@ -45,12 +48,15 @@ export function headTags(h) {
   return [
     meta('name', 'description', h.description),
     meta('name', 'robots', h.robots),
-    ['link', { rel: 'canonical', href: h.url }],
+    // La 404 non ha un indirizzo proprio: niente canonical.
+    ...(h.alternates.length ? [['link', { rel: 'canonical', href: h.url }]] : []),
     ...h.alternates.map((a) => ['link', { rel: 'alternate', hreflang: a.lang, href: a.href }]),
     meta('property', 'og:title', h.title),
     meta('property', 'og:description', h.description),
     meta('property', 'og:url', h.url),
     meta('property', 'og:locale', h.ogLocale),
+    meta('property', 'og:image', h.image),
+    meta('name', 'twitter:image', h.image),
     meta('name', 'twitter:title', h.title),
     meta('name', 'twitter:description', h.description),
   ]

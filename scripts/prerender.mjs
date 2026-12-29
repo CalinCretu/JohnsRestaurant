@@ -11,7 +11,7 @@ const template = readFileSync(resolve(dist, 'index.html'), 'utf8')
 const manifest = JSON.parse(readFileSync(resolve(dist, 'manifest.json'), 'utf8'))
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-const COMPONENT = { '/menu': 'Menu', '/vini': 'Vini', '/specialmenus': 'SpecialMenus', '/school': 'School', '/contacts': 'Contacts', '/asporto': 'Takeaway', 404: 'NotFound' }
+const COMPONENT = { '/menu': 'Menu', '/vini': 'Vini', '/specialmenus': 'SpecialMenus', '/tartufo': 'Truffle', '/school': 'School', '/gruppi': 'Groups', '/contacts': 'Contacts', '/asporto': 'Takeaway', 404: 'NotFound' }
 
 // Il CSS delle pagine interne è separato: va richiamato subito, altrimenti il testo
 // comparirebbe per un attimo senza stile.

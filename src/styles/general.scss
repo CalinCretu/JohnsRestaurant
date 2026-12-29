@@ -164,6 +164,16 @@ h4 {
   margin: 18mm 16mm;
 }
 
+// Con "riduci movimento" AOS è spento: senza questa regola i blocchi
+// resterebbero invisibili per sempre.
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 @media print {
   .no-print {
     display: none !important;

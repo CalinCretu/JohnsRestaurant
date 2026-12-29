@@ -43,7 +43,7 @@ collections:
             fields:
               - { label: "Nome (Italiano)", name: "it", widget: "string" }
               - { label: "Descrizione (Inglese)", name: "en", widget: "string" }
-              - { label: "Prezzo (€)", name: "price", widget: "string", hint: "Esempio: 18.00" }
+              - { label: "Prezzo (€)", name: "price", widget: "string", pattern: ['^[0-9]+([.,][0-9]{1,2})?$', "Scrivi solo il prezzo, per esempio 18.00"], hint: "Esempio: 18.00" }
           - label: "Primi Piatti"
             name: "primi"
             widget: "list"
@@ -52,7 +52,7 @@ collections:
             fields:
               - { label: "Nome (Italiano)", name: "it", widget: "string" }
               - { label: "Descrizione (Inglese)", name: "en", widget: "string" }
-              - { label: "Prezzo (€)", name: "price", widget: "string", hint: "Esempio: 16.00" }
+              - { label: "Prezzo (€)", name: "price", widget: "string", pattern: ['^[0-9]+([.,][0-9]{1,2})?$', "Scrivi solo il prezzo, per esempio 18.00"], hint: "Esempio: 16.00" }
           - label: "Secondi Piatti"
             name: "secondi"
             widget: "list"
@@ -61,7 +61,7 @@ collections:
             fields:
               - { label: "Nome (Italiano)", name: "it", widget: "string" }
               - { label: "Descrizione (Inglese)", name: "en", widget: "string" }
-              - { label: "Prezzo (€)", name: "price", widget: "string", hint: "Esempio: 24.00" }
+              - { label: "Prezzo (€)", name: "price", widget: "string", pattern: ['^[0-9]+([.,][0-9]{1,2})?$', "Scrivi solo il prezzo, per esempio 18.00"], hint: "Esempio: 24.00" }
           - label: "Contorni"
             name: "contorni"
             widget: "list"
@@ -70,7 +70,7 @@ collections:
             fields:
               - { label: "Nome (Italiano)", name: "it", widget: "string" }
               - { label: "Descrizione (Inglese)", name: "en", widget: "string" }
-              - { label: "Prezzo (€)", name: "price", widget: "string", hint: "Esempio: 6.00" }
+              - { label: "Prezzo (€)", name: "price", widget: "string", pattern: ['^[0-9]+([.,][0-9]{1,2})?$', "Scrivi solo il prezzo, per esempio 18.00"], hint: "Esempio: 6.00" }
           - label: "Dolci"
             name: "dolci"
             widget: "list"
@@ -79,7 +79,7 @@ collections:
             fields:
               - { label: "Nome (Italiano)", name: "it", widget: "string" }
               - { label: "Descrizione (Inglese)", name: "en", widget: "string" }
-              - { label: "Prezzo (€)", name: "price", widget: "string", hint: "Esempio: 7.00" }
+              - { label: "Prezzo (€)", name: "price", widget: "string", pattern: ['^[0-9]+([.,][0-9]{1,2})?$', "Scrivi solo il prezzo, per esempio 18.00"], hint: "Esempio: 7.00" }
 
   # ---------------------------------------------------------------------------
   # VINI E BEVANDE
@@ -100,7 +100,7 @@ collections:
             summary: "{{fields.name}} — € {{fields.price}}"
             fields:
               - { label: "Nome", name: "name", widget: "string" }
-              - { label: "Prezzo (€)", name: "price", widget: "string", hint: "Esempio: 6.00" }
+              - { label: "Prezzo (€)", name: "price", widget: "string", pattern: ['^[0-9]+([.,][0-9]{1,2})?$', "Scrivi solo il prezzo, per esempio 18.00"], hint: "Esempio: 6.00" }
           - label: "Vini Rossi"
             name: "vini_rossi"
             widget: "list"
@@ -109,7 +109,7 @@ collections:
             fields:
               - { label: "Cantina (produttore)", name: "cantina", widget: "string" }
               - { label: "Nome del vino", name: "name", widget: "string" }
-              - { label: "Prezzo (€)", name: "price", widget: "string", hint: "Esempio: 40.00" }
+              - { label: "Prezzo (€)", name: "price", widget: "string", pattern: ['^[0-9]+([.,][0-9]{1,2})?$', "Scrivi solo il prezzo, per esempio 18.00"], hint: "Esempio: 40.00" }
           - label: "Vini Rosati"
             name: "vini_rosati"
             widget: "list"
@@ -118,7 +118,7 @@ collections:
             fields:
               - { label: "Cantina (produttore)", name: "cantina", widget: "string" }
               - { label: "Nome del vino", name: "name", widget: "string" }
-              - { label: "Prezzo (€)", name: "price", widget: "string", hint: "Esempio: 25.00" }
+              - { label: "Prezzo (€)", name: "price", widget: "string", pattern: ['^[0-9]+([.,][0-9]{1,2})?$', "Scrivi solo il prezzo, per esempio 18.00"], hint: "Esempio: 25.00" }
           - label: "Vini Bianchi"
             name: "vini_bianchi"
             widget: "list"
@@ -127,7 +127,7 @@ collections:
             fields:
               - { label: "Cantina (produttore)", name: "cantina", widget: "string" }
               - { label: "Nome del vino", name: "name", widget: "string" }
-              - { label: "Prezzo (€)", name: "price", widget: "string", hint: "Esempio: 30.00" }
+              - { label: "Prezzo (€)", name: "price", widget: "string", pattern: ['^[0-9]+([.,][0-9]{1,2})?$', "Scrivi solo il prezzo, per esempio 18.00"], hint: "Esempio: 30.00" }
           - label: "Prosecco e Spumante"
             name: "prosecco_e_spumante"
             widget: "list"
@@ -136,7 +136,7 @@ collections:
             fields:
               - { label: "Cantina (produttore)", name: "cantina", widget: "string" }
               - { label: "Nome del vino", name: "name", widget: "string" }
-              - { label: "Prezzo (€)", name: "price", widget: "string", hint: "Esempio: 20.00" }
+              - { label: "Prezzo (€)", name: "price", widget: "string", pattern: ['^[0-9]+([.,][0-9]{1,2})?$', "Scrivi solo il prezzo, per esempio 18.00"], hint: "Esempio: 20.00" }
           - label: "Birre"
             name: "birra"
             widget: "list"
@@ -144,7 +144,7 @@ collections:
             summary: "{{fields.name}} — € {{fields.price}}"
             fields:
               - { label: "Nome", name: "name", widget: "string" }
-              - { label: "Prezzo (€)", name: "price", widget: "string", hint: "Esempio: 7.00" }
+              - { label: "Prezzo (€)", name: "price", widget: "string", pattern: ['^[0-9]+([.,][0-9]{1,2})?$', "Scrivi solo il prezzo, per esempio 18.00"], hint: "Esempio: 7.00" }
           - label: "Bevande"
             name: "bevande"
             widget: "list"
@@ -152,4 +152,4 @@ collections:
             summary: "{{fields.name}} — € {{fields.price}}"
             fields:
               - { label: "Nome", name: "name", widget: "string" }
-              - { label: "Prezzo (€)", name: "price", widget: "string", hint: "Esempio: 3.50" }
+              - { label: "Prezzo (€)", name: "price", widget: "string", pattern: ['^[0-9]+([.,][0-9]{1,2})?$', "Scrivi solo il prezzo, per esempio 18.00"], hint: "Esempio: 3.50" }

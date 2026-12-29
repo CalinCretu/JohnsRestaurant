@@ -15,6 +15,7 @@ export default {
       <p class="place__text">{{ $t('place.p3') }}</p>
       <div class="place__links">
         <router-link class="btn btn--solid" :to="{ name: 'contacts' }">{{ $t('buttons.prenotazioni') }}</router-link>
+        <router-link class="btn btn--ghost" :to="{ name: 'truffle' }">{{ $t('place.truffle') }}</router-link>
         <router-link class="btn btn--ghost" :to="{ name: 'school' }">{{ $t('place.school') }}</router-link>
       </div>
     </div>

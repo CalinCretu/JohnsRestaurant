@@ -14,6 +14,12 @@ export default {
       ],
     };
   },
+  computed: {
+    // Una portata svuotata dal pannello non si mostra (e non blocca la build).
+    visibleSections() {
+      return this.sections.filter((s) => this.menuData[s.key]?.length);
+    },
+  },
 };
 </script>
 
@@ -36,7 +42,7 @@ export default {
     <div class="menu__body container-narrow">
       <section
         class="course"
-        v-for="sec in sections"
+        v-for="sec in visibleSections"
         :key="sec.key"
         data-aos="fade-up"
       >
@@ -70,6 +76,8 @@ export default {
       </section>
 
       <div class="menu__more no-print">
+        <router-link class="btn btn--ghost" :to="{ name: 'truffle' }">{{ $t('place.truffle') }}</router-link>
+        {{ ' ' }}
         <router-link class="btn btn--ghost" :to="{ name: 'vini' }">{{ $t('header.vini') }}</router-link>
       </div>
     </div>

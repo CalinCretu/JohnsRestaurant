@@ -76,7 +76,7 @@ export default {
   --ink: #2A2520;
   --muted: #756B5C;
   --gold: #B08D57;
-  --gold-dark: #8F6E3E;
+  --gold-dark: #7A5C2F;
   --wine: #6E2B2B;
   --line: rgba(42, 37, 32, 0.14);
 

@@ -1,10 +1,15 @@
 <script>
 import { srcset } from '../../utils/img';
+import business from '../../data/business.json';
+import faq from '../../data/faq-scuola.json';
+import FaqList from '../FaqList.vue';
 
 export default {
   name: 'School',
+  components: { FaqList },
   data() {
     return {
+      faq,
       cards: [
         {
           img: '/imgs/scuola/ScuolaGruppi2.webp',
@@ -39,6 +44,13 @@ export default {
       ],
     };
   },
+  computed: {
+    // Apre WhatsApp con la richiesta gia' impostata: il cliente completa e invia.
+    bookUrl() {
+      const phone = business.phone.replace(/\D/g, '');
+      return `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(this.$t('school.book_msg'))}`;
+    },
+  },
   methods: { srcset },
 };
 </script>
@@ -59,7 +71,7 @@ export default {
            non deve essere scaricato all'apertura della pagina. -->
       <iframe
         src="https://www.youtube-nocookie.com/embed/uVBl0CqQlTQ"
-        title="La scuola di cucina dello Chef John Paterson a Todi"
+        :title="$t('school.school_title') + ' · Chef John Paterson'"
         loading="lazy"
         frameborder="0"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -99,6 +111,12 @@ export default {
         </div>
       </article>
     </div>
+
+    <div class="school__book">
+      <a class="btn btn--solid" :href="bookUrl" target="_blank" rel="noopener">{{ $t('school.book') }}</a>
+    </div>
+
+    <FaqList :items="faq[$i18n.locale]" />
   </section>
 </template>
 
@@ -144,6 +162,11 @@ export default {
       border: 0;
       display: block;
     }
+  }
+
+  &__book {
+    text-align: center;
+    margin: 3rem 0 4rem;
   }
 
   &__cards {

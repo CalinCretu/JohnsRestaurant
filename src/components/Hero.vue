@@ -19,22 +19,22 @@ export default {
       // Ogni foto ha la sua descrizione: prima erano tutte "Specialità di John's
       // Restaurant", inutile sia per chi usa uno screen reader sia per Google Immagini.
       photos: [
-        { src: '/imgs/photos/Tagliata_2.webp', alt: 'Tagliata di manzo su letto di rucola', w: 1440 },
-        { src: '/imgs/photos/Melone.webp', alt: 'Carpaccio di carne con melone e verdure grigliate', w: 940 },
-        { src: '/imgs/photos/Cheesecake.webp', alt: 'Cheesecake con fragole e glassa di aceto balsamico', w: 545 },
-        { src: '/imgs/photos/Gambero.webp', alt: 'Gamberi con salsa, serviti in sala', w: 720 },
-        { src: '/imgs/photos/Prosciutto.webp', alt: 'Prosciutto crudo con melone a ventaglio', w: 640 },
-        { src: '/imgs/photos/TagliataAlSangue.webp', alt: 'Tagliata al sangue con rucola', w: 902 },
-        { src: '/imgs/photos/Ravioli.webp', alt: 'Ravioli in crema con tartufo nero', w: 1195 },
-        { src: '/imgs/photos/Salmone.webp', alt: 'Salmone con pomodorini e germogli', w: 540 },
-        { src: '/imgs/photos/Tagliata.webp', alt: 'Tagliata di manzo con rucola', w: 1080 },
-        { src: '/imgs/photos/Tortino.webp', alt: 'Carpaccio con tortino di verdure al centro', w: 874 },
-        { src: '/imgs/photos/CheesecakeTortaPerugina.webp', alt: 'Cheesecake e torta Perugina con fragole', w: 695 },
-        { src: '/imgs/photos/TortinoDolceCuore.webp', alt: 'Tortino a forma di cuore con salsa ai frutti rossi', w: 843 },
-        { src: '/imgs/photos/TortiniDolceCuore.webp', alt: 'Tortini a forma di cuore pronti per il servizio', w: 720 },
-        { src: '/imgs/photos/Scoglio.webp', alt: 'Spaghetti allo scoglio con cozze e gamberi', w: 720 },
-        { src: '/imgs/photos/RisottoBaccala.webp', alt: 'Risotto al baccalà', w: 960 },
-        { src: '/imgs/photos/InsalataDiMare.webp', alt: 'Insalata di mare con gamberi e zucchine', w: 871 },
+        { src: '/imgs/photos/Tagliata_2.webp', alt: 'Tagliata di manzo su letto di rucola', en: 'Sliced beef steak on a bed of rocket', w: 1440 },
+        { src: '/imgs/photos/Melone.webp', alt: 'Carpaccio di carne con melone e verdure grigliate', en: 'Meat carpaccio with melon and grilled vegetables', w: 940 },
+        { src: '/imgs/photos/Cheesecake.webp', alt: 'Cheesecake con fragole e glassa di aceto balsamico', en: 'Cheesecake with strawberries and balsamic glaze', w: 545 },
+        { src: '/imgs/photos/Gambero.webp', alt: 'Gamberi con salsa, serviti in sala', en: 'Prawns with sauce', w: 720 },
+        { src: '/imgs/photos/Prosciutto.webp', alt: 'Prosciutto crudo con melone a ventaglio', en: 'Cured ham with sliced melon', w: 640 },
+        { src: '/imgs/photos/TagliataAlSangue.webp', alt: 'Tagliata al sangue con rucola', en: 'Rare sliced steak with rocket', w: 902 },
+        { src: '/imgs/photos/Ravioli.webp', alt: 'Ravioli in crema con tartufo nero', en: 'Ravioli in cream sauce with black truffle', w: 1195 },
+        { src: '/imgs/photos/Salmone.webp', alt: 'Salmone con pomodorini e germogli', en: 'Salmon with cherry tomatoes and sprouts', w: 540 },
+        { src: '/imgs/photos/Tagliata.webp', alt: 'Tagliata di manzo con rucola', en: 'Sliced beef steak with rocket', w: 1080 },
+        { src: '/imgs/photos/Tortino.webp', alt: 'Carpaccio con tortino di verdure al centro', en: 'Carpaccio with a vegetable flan', w: 874 },
+        { src: '/imgs/photos/CheesecakeTortaPerugina.webp', alt: 'Cheesecake e torta Perugina con fragole', en: 'Cheesecake and Torta Perugina with strawberries', w: 695 },
+        { src: '/imgs/photos/TortinoDolceCuore.webp', alt: 'Tortino a forma di cuore con salsa ai frutti rossi', en: 'Heart-shaped cake with red berry sauce', w: 843 },
+        { src: '/imgs/photos/TortiniDolceCuore.webp', alt: 'Tortini a forma di cuore pronti per il servizio', en: 'Heart-shaped cakes ready to serve', w: 720 },
+        { src: '/imgs/photos/Scoglio.webp', alt: 'Spaghetti allo scoglio con cozze e gamberi', en: 'Seafood spaghetti with mussels and prawns', w: 720 },
+        { src: '/imgs/photos/RisottoBaccala.webp', alt: 'Risotto al baccalà', en: 'Salt cod risotto', w: 960 },
+        { src: '/imgs/photos/InsalataDiMare.webp', alt: 'Insalata di mare con gamberi e zucchine', en: 'Seafood salad with prawns and courgettes', w: 871 },
       ],
     };
   },
@@ -80,7 +80,7 @@ export default {
               :src="photo.src"
               :srcset="srcset(photo.src, photo.w)"
               sizes="(max-width: 768px) 75vw, 340px"
-              :alt="photo.alt"
+              :alt="$i18n.locale === 'en' ? photo.en : photo.alt"
               loading="lazy"
               decoding="async"
             />

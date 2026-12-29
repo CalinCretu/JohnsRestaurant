@@ -2,17 +2,17 @@
   "antipasti": [
     {
       "it": "Antipasto Misto della Valle (salumi locali, bruschette e formaggi)",
-      "en": "Local mixed Appetizer (local cured meat, bruschetta and mixed cheese)",
+      "en": "Mixed local starter (cured meats, bruschetta and cheeses)",
       "price": "20.00"
     },
     {
       "it": "    Carpaccio di angus, tortino di funghi champignon e fonduta di parmigiano ",
-      "en": "Sliced marinated beef, champignon flan and parmesan fondue ",
+      "en": "Angus beef carpaccio, button mushroom flan and parmesan fondue",
       "price": "16.00"
     },
     {
       "it": "Involtino di Salmone affumicato con Peperoni in agrodolce e Salsa Tonnata",
-      "en": "Smoked Salmon Roll with sweet and sour Peppers and Tuna fish sauce",
+      "en": "Smoked Salmon Roll with sweet and sour Peppers and tuna sauce",
       "price": "16.00"
     },
     {
@@ -24,17 +24,17 @@
   "primi": [
     {
       "it": "La nostra cacio e pepe con tartufo",
-      "en": "World Famous “Tagliolini cacio e pepe” black truffles, black pepper, sheep’s cheese",
+      "en": "Our cacio e pepe with truffle: tagliolini, black truffle, black pepper and sheep's cheese",
       "price": "20.00"
     },
     {
       "it": "Cuori ripieni di Burrata al tartufo di Norcia e Parmigiano Reggiano",
-      "en": "Heart shaped ravioli filled with burrata cheese in a cream truffle and parmesan sauce",
+      "en": "Heart-shaped ravioli filled with burrata, in a creamy truffle and parmesan sauce",
       "price": "20.00"
     },
     {
       "it": "Tagliolini al Tartufo Nero di Norcia",
-      "en": "Tagliolini with local black truffles",
+      "en": "Tagliolini with black Norcia truffle",
       "price": "20.00"
     },
     {
@@ -44,7 +44,7 @@
     },
     {
       "it": "Tagliatelle con Gamberetti, Zucchine e Salsa Rosa",
-      "en": "Tagliatelle with prawns, zucchini and Salsa Rosa",
+      "en": "Tagliatelle with prawns, courgettes and pink sauce",
       "price": "16.00"
     },
     {
@@ -56,12 +56,12 @@
   "secondi": [
     {
       "it": "Tagliata di Manzo con Rucola, Olio di Ginepro e Rosmarino",
-      "en": "Sliced veal Steak with Juniper Oil, Rocket salad and Rosemary",
+      "en": "Sliced beef steak with Juniper Oil, Rocket salad and Rosemary",
       "price": "26.00"
     },
     {
       "it": "Tagliata al Tartufo",
-      "en": "Sliced Veal with black truffle",
+      "en": "Sliced beef steak with black truffle",
       "price": "30.00"
     },
     {
@@ -71,7 +71,7 @@
     },
     {
       "it": "Spigola arrosto",
-      "en": "Roasted Seabass",
+      "en": "Roast sea bass",
       "price": "24.00"
     },
     {
@@ -81,14 +81,14 @@
     },
     {
       "it": "Scaloppina di tacchino con funghi porcini e salvia  ",
-      "en": "Scalops of turkey breast with porcini mushrooms and sage",
+      "en": "Turkey escalopes with porcini mushrooms and sage",
       "price": "22.00"
     }
   ],
   "contorni": [
     {
-      "it": "Verdura ripassata",
-      "en": "Sauteed vegetables (garlic and chili pepper)",
+      "it": "Verdura ripassata (aglio e peperoncino)",
+      "en": "Sautéed vegetables (garlic and chilli)",
       "price": "6.00"
     },
     {
@@ -98,12 +98,12 @@
     },
     {
       "it": "Patate saltate con aglio e rosmarino",
-      "en": "Rosemary and Garlic sauteed potatoes",
+      "en": "Sautéed potatoes with garlic and rosemary",
       "price": "6.00"
     },
     {
       "it": "Verdure arrosto (peperoni, melanzane e zucchine)",
-      "en": "Roasted vegetables",
+      "en": "Roasted vegetables (peppers, aubergines and courgettes)",
       "price": "6.00"
     }
   ],
@@ -114,8 +114,8 @@
       "price": "7.00"
     },
     {
-      "it": "Torta Perugina",
-      "en": "Flourless fondant chocolate cake",
+      "it": "Torta Perugina al cioccolato, senza farina",
+      "en": "Torta Perugina: flourless dark chocolate cake",
       "price": "7.00"
     },
     {
@@ -125,7 +125,7 @@
     },
     {
       "it": "Pere cotte nel sagrantino con crema pasticcera ",
-      "en": "Pears cooked in Sagrantino wine with pastry cream",
+      "en": "Pears cooked in Sagrantino wine with crème pâtissière",
       "price": "7.00"
     }
   ]

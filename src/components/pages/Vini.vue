@@ -1,19 +1,29 @@
 <script>
 import viniData from '../../data/vini.json';
 
+// Voci generiche dell'elenco bevande: i nomi dei vini non si traducono.
+const EN = [[/^Birra Grande/, 'Large beer'], [/^Birra Piccola/, 'Small beer'], [/^Amari$/, 'Italian bitters'], [/^Whiskey e Distillati/, 'Whiskey and spirits']];
+
 export default {
   data() {
     return {
       viniData,
     };
   },
+  methods: {
+    drink(name) {
+      if (this.$i18n.locale !== 'en') return name;
+      const found = EN.find(([re]) => re.test(name));
+      return found ? name.replace(found[0], found[1]) : name;
+    },
+  },
   computed: {
     wineSections() {
       return [
-        { title: 'Vini Rossi', key: 'vini_rossi' },
-        { title: 'Vini Rosati', key: 'vini_rosati' },
-        { title: 'Vini Bianchi', key: 'vini_bianchi' },
-        { title: 'Prosecco e Spumante', key: 'prosecco_e_spumante' },
+        { title: 'Vini Rossi', en: 'Red Wines', key: 'vini_rossi' },
+        { title: 'Vini Rosati', en: 'Rosé Wines', key: 'vini_rosati' },
+        { title: 'Vini Bianchi', en: 'White Wines', key: 'vini_bianchi' },
+        { title: 'Prosecco e Spumante', en: 'Prosecco & Sparkling', key: 'prosecco_e_spumante' },
       ];
     },
     // Stesse sezioni, ma con i vini raggruppati per cantina (consecutivi).
@@ -47,7 +57,7 @@ export default {
     <div class="wine__body container-narrow">
       <!-- Al Calice -->
       <section v-if="viniData.al_calice && viniData.al_calice.length" class="course" data-aos="fade-up">
-        <h2 class="course__title">Al Calice</h2>
+        <h2 class="course__title">{{ $i18n.locale === 'en' ? 'By the Glass' : 'Al Calice' }}</h2>
         <ul class="course__list">
           <li class="wrow" v-for="(v, i) in viniData.al_calice" :key="'calice-' + i">
             <span class="wrow__name">{{ v.name }}</span>
@@ -59,7 +69,7 @@ export default {
 
       <!-- Vini raggruppati per cantina -->
       <section class="course" v-for="sec in groupedSections" :key="sec.key" data-aos="fade-up">
-        <h2 class="course__title">{{ sec.title }}</h2>
+        <h2 class="course__title">{{ $i18n.locale === 'en' ? sec.en : sec.title }}</h2>
         <div class="cantina-group" v-for="(g, gi) in sec.groups" :key="sec.key + '-' + gi">
           <h3 class="cantina">{{ g.cantina }}</h3>
           <div class="wrow" v-for="(vino, vi) in g.wines" :key="sec.key + '-' + gi + '-' + vi">
@@ -72,10 +82,10 @@ export default {
 
       <!-- Birre -->
       <section class="course" data-aos="fade-up">
-        <h2 class="course__title">Birre</h2>
+        <h2 class="course__title">{{ $i18n.locale === 'en' ? 'Beers' : 'Birre' }}</h2>
         <ul class="course__list">
           <li class="wrow" v-for="(b, i) in viniData.birra" :key="'birra-' + i">
-            <span class="wrow__name">{{ b.name }}</span>
+            <span class="wrow__name">{{ drink(b.name) }}</span>
             <span class="wrow__dots" aria-hidden="true"></span>
             <span class="wrow__price">{{ b.price }} &euro;</span>
           </li>
@@ -84,10 +94,10 @@ export default {
 
       <!-- Bevande -->
       <section class="course" data-aos="fade-up">
-        <h2 class="course__title">Bevande</h2>
+        <h2 class="course__title">{{ $i18n.locale === 'en' ? 'Drinks' : 'Bevande' }}</h2>
         <ul class="course__list">
           <li class="wrow" v-for="(b, i) in viniData.bevande" :key="'bevanda-' + i">
-            <span class="wrow__name">{{ b.name }}</span>
+            <span class="wrow__name">{{ drink(b.name) }}</span>
             <span class="wrow__dots" aria-hidden="true"></span>
             <span class="wrow__price">{{ b.price }} &euro;</span>
           </li>

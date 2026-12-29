@@ -6,28 +6,26 @@ import 'swiper/css/navigation';
 import 'swiper/css/zoom';
 
 import { srcset } from '../../utils/img';
+import specials from '../../data/specials.json';
 
 export default {
   name: 'SpecialMenus',
   components: { Swiper, SwiperSlide },
   data() {
     return {
+      specials,
       // Per ogni menu servono anche le dimensioni reali dell'immagine: senza,
       // il browser non sa quanto spazio riservare e la griglia "salta" mentre le
       // foto arrivano. Con w/h l'altezza della cella e' corretta fin da subito.
       // L'alt descrive l'occasione: prima erano tutti "Menù speciale".
       menus: [
-        { src: '/imgs/menus/Capodanno2024.webp', w: 694, h: 872, alt: 'Menù di Capodanno 2024' },
-        { src: '/imgs/menus/CapodannoCena2024.webp', w: 694, h: 870, alt: 'Cena di Capodanno 2024' },
-        { src: '/imgs/menus/MenuAsporto24Dic.webp', w: 695, h: 870, alt: "Menù d'asporto del 24 dicembre" },
-        { src: '/imgs/menus/MenuPasqua.webp', w: 694, h: 872, alt: 'Menù di Pasqua' },
-        { src: '/imgs/menus/MenuSanValentino.webp', w: 695, h: 870, alt: 'Menù di San Valentino' },
-        { src: '/imgs/menus/MenuVigilia.webp', w: 697, h: 871, alt: 'Menù della Vigilia di Natale' },
-        { src: '/imgs/menus/PranzoNatale.webp', w: 697, h: 870, alt: 'Pranzo di Natale' },
-        { src: '/imgs/menus/SanVale.webp', w: 695, h: 871, alt: 'Menù di San Valentino, seconda proposta' },
-        { src: '/imgs/menus/CenaCapodanno.webp', w: 871, h: 870, alt: 'Cena di Capodanno' },
-        { src: '/imgs/menus/MenuAsporto31Dic.webp', w: 870, h: 872, alt: "Menù d'asporto del 31 dicembre" },
-        { src: '/imgs/menus/MenuAsportoCapodanno.webp', w: 869, h: 872, alt: "Menù d'asporto di Capodanno" },
+        { src: '/imgs/menus/Capodanno2024.webp', w: 694, h: 872, alt: 'Menù di Capodanno 2024', en: "New Year's Eve menu 2024" },
+        { src: '/imgs/menus/MenuPasqua.webp', w: 694, h: 872, alt: 'Menù di Pasqua', en: "Easter menu" },
+        { src: '/imgs/menus/MenuSanValentino.webp', w: 695, h: 870, alt: 'Menù di San Valentino', en: "Valentine's Day menu" },
+        { src: '/imgs/menus/MenuVigilia.webp', w: 697, h: 871, alt: 'Menù della Vigilia di Natale', en: "Christmas Eve menu" },
+        { src: '/imgs/menus/PranzoNatale.webp', w: 697, h: 870, alt: 'Pranzo di Natale', en: "Christmas lunch menu" },
+        { src: '/imgs/menus/SanVale.webp', w: 695, h: 871, alt: 'Menù di San Valentino, seconda proposta', en: "Valentine's Day menu, second option" },
+        { src: '/imgs/menus/CenaCapodanno.webp', w: 871, h: 870, alt: 'Cena di Capodanno', en: "New Year's Eve dinner menu" },
       ],
       lightboxOpen: false,
       activeIndex: 0,
@@ -75,6 +73,30 @@ export default {
       <p class="special__lead">{{ $t('speciali.paragraph') }}</p>
     </header>
 
+    <!-- Menù scritti come testo: le immagini qui sotto non le leggono né Google né gli screen reader -->
+    <section class="occasion container" v-for="o in specials" :key="o.key" :id="o.key">
+      <h2>{{ o[$i18n.locale].title }}</h2>
+      <p class="occasion__text">{{ o[$i18n.locale].text }}</p>
+      <div class="occasion__menus">
+        <div class="occasion__menu" v-for="m in o.menus" :key="m.it">
+          <h3>{{ m[$i18n.locale] }}</h3>
+          <ul>
+            <li v-for="d in m.dishes" :key="d.it">{{ d[$i18n.locale] }}</li>
+          </ul>
+          <p v-if="m.price" class="occasion__price">{{ m.price }} &euro; {{ $t('school.price') }}</p>
+          <p v-if="m.noteIt" class="occasion__note">{{ $i18n.locale === 'en' ? m.noteEn : m.noteIt }}</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="occasion__cta">
+      <p>{{ $t('speciali.changes') }}</p>
+      <router-link class="btn btn--solid" :to="{ name: 'contacts' }">{{ $t('buttons.prenotazioni') }}</router-link>
+      {{ ' ' }}
+      <router-link class="btn btn--ghost" :to="{ name: 'groups' }">{{ $t('gruppi.link') }}</router-link>
+    </div>
+
+    <h2 class="special__gallery">{{ $t('speciali.gallery') }}</h2>
     <div class="special__grid container">
       <button
         type="button"
@@ -89,7 +111,7 @@ export default {
           :src="menu.src"
           :srcset="srcset(menu.src, menu.w)"
           sizes="(max-width: 900px) 95vw, 400px"
-          :alt="menu.alt"
+          :alt="$i18n.locale === 'en' ? menu.en : menu.alt"
           :width="menu.w"
           :height="menu.h"
           loading="lazy"
@@ -126,7 +148,7 @@ export default {
             <SwiperSlide v-for="(menu, i) in menus" :key="i">
               <div class="lightbox__slide">
                 <div class="swiper-zoom-container">
-                  <img :src="menu.src" :alt="menu.alt" :width="menu.w" :height="menu.h" />
+                  <img :src="menu.src" :alt="$i18n.locale === 'en' ? menu.en : menu.alt" :width="menu.w" :height="menu.h" />
                 </div>
               </div>
             </SwiperSlide>
@@ -142,6 +164,53 @@ export default {
 </template>
 
 <style lang="scss" scoped>
+.occasion {
+  margin-bottom: 3.5rem;
+  scroll-margin-top: 110px;
+  text-align: center;
+
+  h2 { font-size: clamp(2rem, 5vw, 2.8rem); text-wrap: balance; }
+
+  &__text { color: var(--muted); margin: 0.4rem 0 1.5rem; }
+
+  &__menus {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  &__menu {
+    flex: 1 1 320px;
+    max-width: 560px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 2rem 1.5rem;
+
+    h3 { font-size: 1.5rem; color: var(--gold-dark); margin-bottom: 1rem; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 0.45rem 0; line-height: 1.4; text-wrap: balance; }
+  }
+
+  &__price { font-family: var(--font-display); font-size: 1.6rem; margin-top: 1rem; }
+  &__note { color: var(--muted); font-style: italic; }
+
+  &__cta {
+    text-align: center;
+    padding: 0 1.5rem;
+    margin-bottom: 4rem;
+
+    p { margin-bottom: 1.2rem; color: var(--muted); }
+  }
+}
+
+.special__gallery {
+  text-align: center;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  margin-bottom: 2rem;
+}
+
 .special {
   background: var(--bg);
   padding: clamp(2.5rem, 6vw, 5rem) 0 5rem;

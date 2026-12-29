@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.js --outDir dist-ssr && node scripts/prerender.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "preview": "vite preview",
     "optimize-images": "node scripts/optimize-images.mjs"
   },

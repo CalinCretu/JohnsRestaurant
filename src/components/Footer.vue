@@ -19,9 +19,9 @@ export default {
       return ['menu', 'vini'].includes(this.$route.name);
     },
     printLabel() {
-      return this.$route.name === 'vini'
-        ? 'Scarica lista vini (PDF)'
-        : 'Scarica menù (PDF)';
+      const en = this.$i18n.locale === 'en';
+      if (this.$route.name === 'vini') return en ? 'Download wine list (PDF)' : 'Scarica lista vini (PDF)';
+      return en ? 'Download menu (PDF)' : 'Scarica menù (PDF)';
     },
   },
   methods: {
@@ -45,6 +45,8 @@ export default {
       <div class="foot__brand">
         <h2 class="foot__name">John's Restaurant</h2>
         <p class="foot__tag">Todi · Umbria</p>
+        <p class="foot__line foot__line--static">{{ $t('contatti.english') }}</p>
+        <router-link class="foot__line" :to="{ name: 'groups' }">{{ $t('gruppi.link') }}</router-link>
         <div class="foot__social">
           <a href="https://www.instagram.com/chef.johnpaterson/?hl=en" target="_blank" rel="noopener" aria-label="Instagram">
             <font-awesome-icon icon="fa-brands fa-instagram" />

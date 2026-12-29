@@ -1,0 +1,62 @@
+{
+  "it": [
+    {
+      "q": "Dove si tengono i corsi di cucina?",
+      "a": "Nella scuola di cucina di John's Restaurant, in Via Altobello Chiaravalle 88 a Todi, in Umbria."
+    },
+    {
+      "q": "Chi insegna?",
+      "a": "Lo chef John Paterson. Ha iniziato a cucinare nel 1980, ha lavorato quindici anni a Londra e dal 2000 cucina in Umbria, dove ha gestito anche una scuola di cucina."
+    },
+    {
+      "q": "Si può fare il corso in inglese?",
+      "a": "Sì, i corsi si tengono in italiano o in inglese, come preferisci."
+    },
+    {
+      "q": "Quanto costa un corso di cucina a Todi?",
+      "a": "La giornata di cucina per gruppi costa 100 € a persona, il corso esclusivo per 1 o 2 persone 150 € a persona, il pranzo con amici 200 € a persona, con almeno 4 partecipanti."
+    },
+    {
+      "q": "Quanto dura?",
+      "a": "La giornata di cucina va dalle 12:30 alle 16:30, il corso esclusivo dalle 9:00 alle 12:00, il pranzo con amici dalle 9:00 alle 13:00."
+    },
+    {
+      "q": "Quante persone possono partecipare?",
+      "a": "Da 1 a 20, a seconda della formula: 1 o 2 persone per il corso esclusivo, almeno 4 per il pranzo con amici, da 8 a 20 per la giornata di cucina."
+    },
+    {
+      "q": "Come si prenota?",
+      "a": "Scrivici su WhatsApp al 340 8184775 con la data, il numero di persone e la formula che preferisci. Segnala subito allergie e intolleranze."
+    }
+  ],
+  "en": [
+    {
+      "q": "Where do the cooking classes take place?",
+      "a": "At the cooking school of John's Restaurant, Via Altobello Chiaravalle 88, Todi, Umbria, Italy."
+    },
+    {
+      "q": "Who teaches the class?",
+      "a": "Chef John Paterson. He started cooking in Cumbria, England, in 1980, worked in London for fifteen years and has been cooking in Umbria since 2000, where he has also run a cooking school."
+    },
+    {
+      "q": "Are the cooking classes in English?",
+      "a": "Yes. Chef John teaches in English or Italian, whichever you prefer."
+    },
+    {
+      "q": "How much is a cooking class in Todi?",
+      "a": "The group cooking day is €100 per person, the exclusive class for 1 or 2 people is €150 per person, and lunch with friends is €200 per person with at least 4 people."
+    },
+    {
+      "q": "How long is a class?",
+      "a": "The cooking day runs from 12:30 to 16:30, the exclusive class from 9:00 to 12:00, and lunch with friends from 9:00 to 13:00."
+    },
+    {
+      "q": "How many people can join?",
+      "a": "From 1 to 20, depending on the format: 1 or 2 people for the exclusive class, at least 4 for lunch with friends, and 8 to 20 for the cooking day."
+    },
+    {
+      "q": "How do I book?",
+      "a": "Message us on WhatsApp at +39 340 8184775 with your date, number of people and preferred format. Please mention any allergies or intolerances."
+    }
+  ]
+}

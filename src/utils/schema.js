@@ -1,7 +1,11 @@
 // Dati strutturati Schema.org: descrivono il ristorante a Google e alle AI.
 import business from '../data/business.json'
 import faq from '../data/faq.json'
+import faqGroups from '../data/faq-gruppi.json'
+import faqSchool from '../data/faq-scuola.json'
 import menu from '../data/menu.json'
+import { truffleDishes, truffleFaq } from './truffle'
+import { parsePrice } from './price'
 import { SITE_URL, localizedPath } from './head'
 
 const ID = SITE_URL + '/#restaurant'
@@ -22,7 +26,7 @@ const restaurant = (locale) => ({
   telephone: business.phone,
   email: business.email,
   priceRange: '€€',
-  servesCuisine: ['Umbrian', 'Italian'],
+  servesCuisine: ['Umbrian', 'Italian', 'Truffle'],
   acceptsReservations: true,
   hasMenu: abs('/menu', locale),
   hasMap: 'https://www.google.com/maps?cid=12358148357107567158',
@@ -41,8 +45,17 @@ const restaurant = (locale) => ({
     opens,
     closes,
   })),
-  founder: { '@type': 'Person', name: 'John Paterson', jobTitle: 'Chef' },
+  founder: { '@type': 'Person', name: 'John Paterson', jobTitle: 'Chef', knowsLanguage: ['en', 'it'] },
+  contactPoint: { '@type': 'ContactPoint', contactType: 'reservations', telephone: business.phone, availableLanguage: ['Italian', 'English'] },
   sameAs: ['https://www.instagram.com/chef.johnpaterson/', 'https://www.facebook.com/johnpatersonchef/'],
+})
+
+const offer = (price) => (parsePrice(price) === null ? {} : { offers: { '@type': 'Offer', price: parsePrice(price), priceCurrency: 'EUR' } })
+
+const faqPage = (items, locale) => ({
+  '@type': 'FAQPage',
+  inLanguage: locale,
+  mainEntity: items[locale].map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 })
 
 const COURSES = [
@@ -70,13 +83,13 @@ export function pageSchema(page, locale) {
       name: "John's Restaurant Todi – Menu",
       url: abs('/menu', locale),
       inLanguage: locale,
-      hasMenuSection: COURSES.map((c) => ({
+      hasMenuSection: COURSES.filter((c) => menu[c.key]?.length).map((c) => ({
         '@type': 'MenuSection',
         name: c[locale],
         hasMenuItem: (menu[c.key] || []).map((d) => ({
           '@type': 'MenuItem',
           name: (d[locale] || d.it).trim(),
-          offers: { '@type': 'Offer', price: d.price, priceCurrency: 'EUR' },
+          ...offer(d.price),
         })),
       })),
     })
@@ -89,15 +102,28 @@ export function pageSchema(page, locale) {
       url: abs('/school', locale),
       areaServed: 'Todi, Umbria',
       provider: { '@id': ID },
+      availableChannel: { '@type': 'ServiceChannel', availableLanguage: ['Italian', 'English'] },
       offers: { '@type': 'Offer', price: c.price, priceCurrency: 'EUR' },
     }))
   }
-  if (page === 'contacts') {
+  if (page === 'school') graph.push(faqPage(faqSchool, locale))
+  if (page === 'groups') graph.push(faqPage(faqGroups, locale))
+  if (page === 'truffle') {
     graph.push({
-      '@type': 'FAQPage',
+      '@type': 'Menu',
+      name: locale === 'en' ? 'Truffle dishes' : 'Piatti al tartufo',
+      url: abs('/tartufo', locale),
       inLanguage: locale,
-      mainEntity: faq[locale].map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      hasMenuItem: truffleDishes().map((d) => ({
+        '@type': 'MenuItem',
+        name: d[locale],
+        ...offer(d.price),
+      })),
     })
+    graph.push(faqPage(truffleFaq(), locale))
+  }
+  if (page === 'contacts') {
+    graph.push(faqPage(faq, locale))
   }
   return { '@context': 'https://schema.org', '@graph': graph }
 }

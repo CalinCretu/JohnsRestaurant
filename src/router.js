@@ -5,7 +5,9 @@ import Home from './components/Home.vue';
 const Menu = () => import('./components/pages/Menu.vue');
 const Vini = () => import('./components/pages/Vini.vue');
 const SpecialMenus = () => import('./components/pages/SpecialMenus.vue');
+const Truffle = () => import('./components/pages/Truffle.vue');
 const School = () => import('./components/pages/School.vue');
+const Groups = () => import('./components/pages/Groups.vue');
 const Contacts = () => import('./components/pages/Contacts.vue');
 const Takeaway = () => import('./components/pages/Takeaway.vue');
 const NotFound = () => import('./components/pages/NotFound.vue');
@@ -23,7 +25,7 @@ const createSiteRouter = (history) => createRouter({
           path: '',
           name: 'home',
           component: Home,
-          meta: { titleKey: 'seo.home_title', descKey: 'seo.home_desc' },
+          meta: { titleKey: 'seo.home_title', descKey: 'seo.home_desc', image: 'og-scuola.jpg' },
         },
         {
           path: 'menu',
@@ -44,10 +46,22 @@ const createSiteRouter = (history) => createRouter({
           meta: { titleKey: 'seo.speciali_title', descKey: 'seo.speciali_desc' },
         },
         {
+          path: 'tartufo',
+          name: 'truffle',
+          component: Truffle,
+          meta: { titleKey: 'seo.tartufo_title', descKey: 'seo.tartufo_desc', image: 'og-tartufo.jpg' },
+        },
+        {
           path: 'school',
           name: 'school',
           component: School,
-          meta: { titleKey: 'seo.school_title', descKey: 'seo.school_desc' },
+          meta: { titleKey: 'seo.school_title', descKey: 'seo.school_desc', image: 'og-scuola.jpg' },
+        },
+        {
+          path: 'gruppi',
+          name: 'groups',
+          component: Groups,
+          meta: { titleKey: 'seo.gruppi_title', descKey: 'seo.gruppi_desc', image: 'og-gruppi.jpg' },
         },
         {
           path: 'contacts',

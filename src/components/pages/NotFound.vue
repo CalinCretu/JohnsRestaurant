@@ -7,7 +7,7 @@ export default {
 <template>
   <section class="nf">
     <div class="nf__inner">
-      <p class="eyebrow">Errore 404</p>
+      <p class="eyebrow">{{ $i18n.locale === 'en' ? 'Error 404' : 'Errore 404' }}</p>
       <h1 class="nf__title">{{ $t('notfound.title') }}</h1>
       <hr class="rule nf__rule" />
       <p class="nf__text">{{ $t('notfound.text') }}</p>

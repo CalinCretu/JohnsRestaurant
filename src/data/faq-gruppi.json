@@ -1,0 +1,46 @@
+{
+  "it": [
+    {
+      "q": "Quanti posti ha il ristorante?",
+      "a": "All'interno 30 posti in sala e 20 nella veranda. All'esterno, nella bella stagione, altri 40."
+    },
+    {
+      "q": "Si può organizzare un compleanno o una cena aziendale a Todi?",
+      "a": "Sì. Scrivici su WhatsApp al 340 8184775 con la data, il numero di persone e l'occasione, e ti rispondiamo con la disponibilità."
+    },
+    {
+      "q": "Il gruppo può fare anche un corso di cucina?",
+      "a": "Sì, la giornata di cucina con lo chef John è pensata per gruppi da 8 a 20 persone e costa 100 € a persona. Prima c'è la dimostrazione dello chef, poi si cucina tutti insieme."
+    },
+    {
+      "q": "Si parla inglese?",
+      "a": "Sì, ed è utile per i gruppi di turisti: lo chef John parla inglese."
+    },
+    {
+      "q": "Come segnalo allergie e intolleranze?",
+      "a": "Indicale già nella richiesta. La nostra cucina non può garantire al 100% l'assenza di glutine."
+    }
+  ],
+  "en": [
+    {
+      "q": "How many people can the restaurant seat?",
+      "a": "Indoors, 30 in the dining room and 20 in the veranda. In the warm season there are another 40 seats outside."
+    },
+    {
+      "q": "Can we organise a birthday or company dinner in Todi?",
+      "a": "Yes. Message us on WhatsApp at +39 340 8184775 with your date, number of people and occasion, and we will reply with availability."
+    },
+    {
+      "q": "Can a group also take a cooking class?",
+      "a": "Yes, the cooking day with Chef John is designed for groups of 8 to 20 people and costs €100 per person. The chef gives a demonstration first, then everyone cooks together."
+    },
+    {
+      "q": "Do you speak English?",
+      "a": "Yes, Chef John speaks English, which makes things easy for visiting groups."
+    },
+    {
+      "q": "How do we tell you about allergies?",
+      "a": "Please include them in your request. Our kitchen cannot guarantee that any dish is 100% gluten-free."
+    }
+  ]
+}

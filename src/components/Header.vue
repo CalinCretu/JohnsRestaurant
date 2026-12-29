@@ -57,6 +57,7 @@ export default {
     <nav class="bar__nav">
       <router-link :to="{ name: 'home' }">{{ $t('header.home') }}</router-link>
       <router-link :to="{ name: 'menu' }">{{ $t('header.menu') }}</router-link>
+      <router-link :to="{ name: 'truffle' }">{{ $t('header.tartufo') }}</router-link>
       <router-link :to="{ name: 'vini' }">{{ $t('header.vini') }}</router-link>
       <router-link :to="{ name: 'specialmenus' }">{{ $t('header.speciali') }}</router-link>
       <router-link :to="{ name: 'school' }">{{ $t('header.scuola') }}</router-link>
@@ -70,7 +71,7 @@ export default {
       <a class="bar__icon" href="https://www.facebook.com/johnpatersonchef/" target="_blank" rel="noopener" aria-label="Facebook">
         <font-awesome-icon icon="fa-brands fa-square-facebook" />
       </a>
-      <router-link class="bar__lang" :to="otherLang" :hreflang="$i18n.locale === 'it' ? 'en' : 'it'" :aria-label="$i18n.locale === 'it' ? 'English version' : 'Versione italiana'">{{ $i18n.locale === 'it' ? 'ITA' : 'ENG' }}</router-link>
+      <router-link class="bar__lang" :to="otherLang" :hreflang="$i18n.locale === 'it' ? 'en' : 'it'" :aria-label="$i18n.locale === 'it' ? 'ITA, English version' : 'ENG, versione italiana'">{{ $i18n.locale === 'it' ? 'ITA' : 'ENG' }}</router-link>
       <a class="bar__login" href="/admin/index.html" title="Gestione menù (area riservata)">Login</a>
     </div>
 
@@ -96,6 +97,7 @@ export default {
           <nav class="m-menu__nav">
             <router-link :to="{ name: 'home' }" @click="closeModal">{{ $t('header.home') }}</router-link>
             <router-link :to="{ name: 'menu' }" @click="closeModal">{{ $t('header.menu') }}</router-link>
+            <router-link :to="{ name: 'truffle' }" @click="closeModal">{{ $t('header.tartufo') }}</router-link>
             <router-link :to="{ name: 'vini' }" @click="closeModal">{{ $t('header.vini') }}</router-link>
             <router-link :to="{ name: 'specialmenus' }" @click="closeModal">{{ $t('header.speciali') }}</router-link>
             <router-link :to="{ name: 'school' }" @click="closeModal">{{ $t('header.scuola_button') }}</router-link>
@@ -104,7 +106,7 @@ export default {
             <router-link class="m-menu__cta" :to="{ name: 'contacts' }" @click="closeModal">
               {{ $t('buttons.prenotazioni') }}
             </router-link>
-            <router-link class="m-menu__lang" :to="otherLang" :hreflang="$i18n.locale === 'it' ? 'en' : 'it'" :aria-label="$i18n.locale === 'it' ? 'English version' : 'Versione italiana'">{{ $i18n.locale === 'it' ? 'ITALIANO' : 'ENGLISH' }}</router-link>
+            <router-link class="m-menu__lang" :to="otherLang" :hreflang="$i18n.locale === 'it' ? 'en' : 'it'" :aria-label="$i18n.locale === 'it' ? 'ITALIANO, English version' : 'ENGLISH, versione italiana'">{{ $i18n.locale === 'it' ? 'ITALIANO' : 'ENGLISH' }}</router-link>
             <a class="m-menu__login" href="/admin/index.html" @click="closeModal">Login</a>
           </div>
         </aside>
@@ -264,11 +266,12 @@ export default {
     right: 0;
     bottom: 0;
     width: min(80vw, 360px);
-    padding: 5rem 2rem 2.5rem;
+    padding: clamp(3.8rem, 9vh, 5rem) 2rem clamp(1.2rem, 4vh, 2.5rem);
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 2.5rem;
+    gap: clamp(1.2rem, 3.5vh, 2.5rem);
 
     background: rgba(250, 246, 236, 0.6);
     -webkit-backdrop-filter: blur(26px) saturate(180%);
@@ -296,7 +299,7 @@ export default {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1.4rem;
+    gap: clamp(0.6rem, 2vh, 1.4rem);
     margin-top: 0.5rem;
 
     a {
@@ -355,6 +358,14 @@ export default {
       background: var(--gold);
       color: #fff;
     }
+  }
+}
+
+@media screen and (min-width: 901px) and (max-width: 1150px) {
+  .bar__nav {
+    gap: 1.1rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
   }
 }
 

@@ -1,0 +1,286 @@
+[
+  {
+    "key": "capodanno",
+    "it": {
+      "title": "Cenone di Capodanno a Todi",
+      "text": "Per il 31 dicembre lo chef John prepara un menù completo di carne e pesce, dall'aperitivo al dolce. Chi preferisce può ordinare anche dal menù normale."
+    },
+    "en": {
+      "title": "New Year's Eve dinner in Todi",
+      "text": "For 31 December Chef John prepares a full menu of meat and fish, from the welcome drink to dessert. If you prefer, you can also order from the regular menu."
+    },
+    "menus": [
+      {
+        "it": "Cenone del 31 dicembre 2026",
+        "en": "New Year's Eve dinner, 31 December 2026",
+        "price": 100,
+        "noteIt": "Compresi prosecco di benvenuto, acqua e caffè",
+        "noteEn": "Welcome prosecco, water and coffee included",
+        "dishes": [
+          {
+            "it": "Salmone marinato alla barbabietola e al finocchio con panna cotta all'avocado",
+            "en": "Beetroot and fennel marinated salmon with avocado panna cotta"
+          },
+          {
+            "it": "Cannolo di ricotta e tartufo con pomodorini confit",
+            "en": "Ricotta and truffle cannolo with confit cherry tomatoes"
+          },
+          {
+            "it": "Risotto ai gamberi rossi e Champagne",
+            "en": "Red prawn and Champagne risotto"
+          },
+          {
+            "it": "Gnocchi in salsa rosa con pinoli e tartufo",
+            "en": "Gnocchi in pink sauce with pine nuts and truffle"
+          },
+          {
+            "it": "Ricciola in guazzetto di frutti di mare",
+            "en": "Amberjack in seafood broth"
+          },
+          {
+            "it": "Sorbetto al mandarino",
+            "en": "Mandarin sorbet"
+          },
+          {
+            "it": "Piccione alla tuderte con funghi portobello e pancetta",
+            "en": "Todi-style pigeon with portobello mushrooms and pancetta"
+          },
+          {
+            "it": "Delizia alla gianduia e alla nocciola con crema al tiramisù",
+            "en": "Gianduja and hazelnut dessert with tiramisu cream"
+          }
+        ]
+      },
+      {
+        "it": "Un esempio degli anni scorsi",
+        "en": "An example from past years",
+        "dishes": [
+          {
+            "it": "Bruschetta di gamberi e pomodorini al Cognac",
+            "en": "Prawn and cherry tomato bruschetta with Cognac"
+          },
+          {
+            "it": "Foie gras scottato con insalata di mango e brioche all'arancia",
+            "en": "Seared foie gras with mango salad and orange brioche"
+          },
+          {
+            "it": "Risotto al pistacchio con frutti di mare",
+            "en": "Pistachio risotto with seafood"
+          },
+          {
+            "it": "Roulade di cacio, pepe e tartufo",
+            "en": "Cacio e pepe roulade with truffle"
+          },
+          {
+            "it": "Salmone in crosta alle erbe fine e broccoli ripassati",
+            "en": "Salmon in a fine herb crust with sautéed broccoli"
+          },
+          {
+            "it": "Filetto di manzo con ragù di funghi al profumo di Marsala",
+            "en": "Beef fillet with mushroom ragout and Marsala"
+          },
+          {
+            "it": "Patate marchesi",
+            "en": "Marchesi potatoes"
+          },
+          {
+            "it": "Gocce di cioccolato bianco e fondente con salsa di lamponi",
+            "en": "White and dark chocolate drops with raspberry sauce"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "natale",
+    "it": {
+      "title": "Vigilia e pranzo di Natale",
+      "text": "Cena di pesce la sera della Vigilia e pranzo della tradizione il giorno di Natale."
+    },
+    "en": {
+      "title": "Christmas Eve and Christmas lunch",
+      "text": "A fish dinner on Christmas Eve and a traditional lunch on Christmas Day."
+    },
+    "menus": [
+      {
+        "it": "Menù di Natale 2026",
+        "en": "Christmas menu 2026",
+        "price": 60,
+        "dishes": [
+          {
+            "it": "Antipasto natalizio",
+            "en": "Christmas starter"
+          },
+          {
+            "it": "Tortellini cacio e pepe e tartufo",
+            "en": "Tortellini with cacio e pepe and truffle"
+          },
+          {
+            "it": "Tagliolini con pomodorini, guanciale, olive taggiasche e stracciatella di burrata",
+            "en": "Tagliolini with cherry tomatoes, guanciale, Taggiasca olives and burrata stracciatella"
+          },
+          {
+            "it": "Maialino con castagne, prugne e arance, patate duchessa",
+            "en": "Suckling pig with chestnuts, plums and oranges, duchess potatoes"
+          },
+          {
+            "it": "Red velvet cheesecake",
+            "en": "Red velvet cheesecake"
+          }
+        ]
+      },
+      {
+        "it": "Cena di pesce della Vigilia, esempio",
+        "en": "Christmas Eve fish dinner, example",
+        "dishes": [
+          {
+            "it": "Tris di mare: alici marinate, salmone all'arancia, insalata di mare",
+            "en": "Seafood trio: marinated anchovies, orange salmon, seafood salad"
+          },
+          {
+            "it": "Bruschetta di polpo e olive",
+            "en": "Octopus and olive bruschetta"
+          },
+          {
+            "it": "Zuppa di pesce",
+            "en": "Fish soup"
+          },
+          {
+            "it": "Risotto ai gamberetti",
+            "en": "Prawn risotto"
+          },
+          {
+            "it": "Tagliolini ai frutti di mare",
+            "en": "Seafood tagliolini"
+          },
+          {
+            "it": "Spigola al sale con patate all'isolana",
+            "en": "Salt-baked sea bass with island-style potatoes"
+          },
+          {
+            "it": "Insalata di radicchio, finocchio e arance",
+            "en": "Radicchio, fennel and orange salad"
+          },
+          {
+            "it": "Sorbetto al limoncello",
+            "en": "Limoncello sorbet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "san-valentino",
+    "it": {
+      "title": "Cena di San Valentino a Todi",
+      "text": "Un menù speciale, con i nostri ravioli a cuore ripieni di burrata."
+    },
+    "en": {
+      "title": "Valentine's dinner in Todi",
+      "text": "A special menu, with our heart-shaped ravioli filled with burrata."
+    },
+    "menus": [
+      {
+        "it": "Menù di San Valentino, esempio",
+        "en": "Valentine's menu, example",
+        "dishes": [
+          {
+            "it": "Flan di ricotta al tartufo con rosa di Black Angus affumicato",
+            "en": "Ricotta and truffle flan with smoked Black Angus"
+          },
+          {
+            "it": "Ravioli a cuore ripieni di burrata al tartufo",
+            "en": "Heart-shaped ravioli filled with burrata, with truffle"
+          },
+          {
+            "it": "Tagliolini con pomodorini freschi, guanciale croccante e carciofi",
+            "en": "Tagliolini with fresh cherry tomatoes, crispy guanciale and artichokes"
+          },
+          {
+            "it": "Tagliata di vitello con patate dauphinoise e cime di rapa",
+            "en": "Sliced veal with dauphinoise potatoes and turnip tops"
+          },
+          {
+            "it": "Mousse al cioccolato con salsa di lamponi",
+            "en": "Chocolate mousse with raspberry sauce"
+          }
+        ]
+      },
+      {
+        "it": "Menù di pesce, esempio",
+        "en": "Fish menu, example",
+        "dishes": [
+          {
+            "it": "Insalata di calamari, gamberoni e ceci",
+            "en": "Squid, king prawn and chickpea salad"
+          },
+          {
+            "it": "Ravioli a cuore ripieni di burrata in salsa rosa, salmone affumicato e pinoli",
+            "en": "Heart-shaped ravioli filled with burrata in pink sauce, with smoked salmon and pine nuts"
+          },
+          {
+            "it": "Spigola gratinata con broccoli ripassati",
+            "en": "Sea bass au gratin with sautéed broccoli"
+          },
+          {
+            "it": "Cuore di San Valentino, mousse al cioccolato",
+            "en": "Valentine's heart, chocolate mousse"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pasqua",
+    "it": {
+      "title": "Pranzo di Pasqua a Todi",
+      "text": "I sapori umbri di primavera: pizza di Pasqua, asparagi, agnello e tartufo."
+    },
+    "en": {
+      "title": "Easter lunch in Todi",
+      "text": "Umbrian spring flavours: Easter cheese bread, asparagus, lamb and truffle."
+    },
+    "menus": [
+      {
+        "it": "Menù di Pasqua, esempio",
+        "en": "Easter menu, example",
+        "noteIt": "Un primo e un secondo a scelta",
+        "noteEn": "Choice of one first course and one main course",
+        "dishes": [
+          {
+            "it": "Pizza di Pasqua, involtino di Angus affumicato con mele, pecorino e miele, frittata di primavera",
+            "en": "Easter cheese bread, smoked Angus roll with apple, pecorino and honey, spring frittata"
+          },
+          {
+            "it": "Uovo al tartufo, flan di ricotta di pecora e asparagi, verdure gratinate, crostone con paté di fegato",
+            "en": "Egg with truffle, sheep's ricotta and asparagus flan, vegetables au gratin, liver pâté crostone"
+          },
+          {
+            "it": "Ravioli a cuore ripieni di burrata alla crema di tartufo e parmigiano",
+            "en": "Heart-shaped ravioli filled with burrata, with truffle and parmesan cream"
+          },
+          {
+            "it": "Lasagna di funghi porcini, salsiccia locale e pomodorini",
+            "en": "Lasagne with porcini, local sausage and cherry tomatoes"
+          },
+          {
+            "it": "Agnello ripieno di carciofi e mentuccia",
+            "en": "Lamb stuffed with artichokes and wild mint"
+          },
+          {
+            "it": "Arrosto di maialino di Cinta Senese all'arancia e finocchio",
+            "en": "Roast Cinta Senese pork with orange and fennel"
+          },
+          {
+            "it": "Patata fondente",
+            "en": "Fondant potato"
+          },
+          {
+            "it": "Cheesecake al limone con composta di fragole",
+            "en": "Lemon cheesecake with strawberry compote"
+          }
+        ]
+      }
+    ]
+  }
+]

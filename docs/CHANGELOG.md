@@ -7,6 +7,20 @@ qui annoterò le modifiche effettuate per tenere traccia del lavoro svolto.
 
 <!-- Le voci più recenti vanno in cima -->
 
+## 2026-12-29 — Pagina tartufo, corsi ampliati, menù delle feste in testo
+
+- Nuova pagina `/tartufo` (IT/EN): i piatti si prendono da soli da `menu.json`.
+- Scuola di cucina: domande frequenti e richiesta di una data su WhatsApp.
+- Menù delle feste scritti come testo (`src/data/specials.json`), le locandine restano sotto.
+- "Si parla inglese" in contatti, piè di pagina e home inglese.
+- Anteprime social dedicate per home, tartufo e scuola.
+- Nuova pagina `/gruppi` (IT/EN) con i posti: 30 in sala, 20 in veranda, 40 all'esterno.
+- Storia: La Cantina del Mercataccio non è più gestita da John.
+- Correzioni dopo revisione: contenuti visibili anche con "riduci movimento", prezzi con la virgola e portate vuote dal pannello, menu da telefono su schermi bassi, allergeni e traduzioni inglesi, tolte le vecchie locandine d'asporto.
+- `npm run indexnow`: dopo la pubblicazione avvisa Bing delle pagine aggiornate.
+
+---
+
 ## 2026-12-29 — Home più personale e testi per "ristorante Todi"
 
 - Apertura con la foto dello chef John al posto del panorama, che era alto 384 px e sgranava.
