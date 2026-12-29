@@ -3,3 +3,7 @@
 
 # Le altre pagine sono file HTML generati dalla build (scripts/prerender.mjs).
 # Gli indirizzi inesistenti ricevono 404.html con il codice di errore corretto.
+
+# Indirizzo del vecchio sito ancora presente su Google
+/about-us  /  301
+/about-us/  /  301
