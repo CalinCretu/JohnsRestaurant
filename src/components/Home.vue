@@ -4,6 +4,7 @@ import Hero from './Hero.vue';
 import Cards from './Cards.vue';
 import ContactsAndHours from './ContactsAndHours.vue';
 import Welcome from './Welcome.vue';
+import Place from './Place.vue';
 import OurStory from './OurStory.vue';
 import Testimonials from './Testimonials.vue';
 
@@ -14,6 +15,7 @@ export default {
     Hero,
     Cards,
     ContactsAndHours,
+    Place,
     OurStory,
     Welcome,
     Testimonials,
@@ -25,6 +27,7 @@ export default {
   <div class="home">
     <TakeawayNotice />
     <Welcome />
+    <Place />
     <OurStory />
     <Hero />
     <Cards />

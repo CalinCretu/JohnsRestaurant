@@ -7,6 +7,15 @@ qui annoterò le modifiche effettuate per tenere traccia del lavoro svolto.
 
 <!-- Le voci più recenti vanno in cima -->
 
+## 2026-12-29 — Home più personale e testi per "ristorante Todi"
+
+- Apertura con la foto dello chef John al posto del panorama, che era alto 384 px e sgranava.
+  Da computer la foto sta a destra del testo, da telefono sopra.
+- Titolo principale con "Ristorante a Todi · Umbria" e nuova sezione `Place.vue` (IT/EN).
+- Il vecchio indirizzo `/about-us` porta alla home.
+
+---
+
 ## 2026-12-28 — SEO e visibilità nelle AI
 
 - Ogni pagina è ora un file HTML completo, generato dalla build (`scripts/prerender.mjs`):

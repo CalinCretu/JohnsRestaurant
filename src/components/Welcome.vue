@@ -10,8 +10,11 @@ export default {
     <div class="hero__overlay" aria-hidden="true"></div>
 
     <div class="hero__inner" data-aos="fade-up">
-      <p class="hero__eyebrow">{{ $t('benvenuti.place') }}</p>
-      <h1 class="hero__title">John's Restaurant</h1>
+      <h1>
+        <span class="hero__eyebrow">{{ $t('benvenuti.place') }}</span>
+        {{ ' ' }}
+        <span class="hero__title">John's Restaurant</span>
+      </h1>
       <div class="hero__rule"></div>
       <p class="hero__subtitle">{{ $t('benvenuti.title') }}</p>
 
@@ -45,9 +48,9 @@ export default {
   &__media {
     position: absolute;
     inset: 0;
-    background-image: url("/imgs/photos/PanoramaTodi.webp");
+    background-image: url("/imgs/scuola/ScuolaGruppi2.webp");
     background-size: cover;
-    background-position: center;
+    background-position: 30% center;
     transform: scale(1.05);
     animation: heroZoom 14s ease-out forwards;
   }
@@ -71,6 +74,9 @@ export default {
   }
 
   &__eyebrow {
+    display: block;
+    color: #fff;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
     font-family: var(--font-ui);
     text-transform: uppercase;
     letter-spacing: 0.42em;
@@ -82,6 +88,7 @@ export default {
   }
 
   &__title {
+    display: block;
     font-family: var(--font-display);
     font-weight: 500;
     font-size: clamp(3.2rem, 9vw, 7rem);
@@ -173,12 +180,88 @@ export default {
   }
 }
 
+/* La foto non copre mai tutto lo schermo: verrebbe ingrandita oltre la sua misura
+   e si vedrebbe sgranata. Da telefono sta sopra il testo, da computer a destra. */
 @media screen and (max-width: 768px) {
   .hero {
-    height: 90vh;
+    height: auto;
+    display: block;
+    background: #1d1813;
+
+    &__media,
+    &__overlay {
+      bottom: auto;
+      height: clamp(230px, 36vh, 340px);
+    }
 
     &__media {
-      background-image: url("/imgs/photos/RestaurantFoto.webp");
+      background-position: 24% 35%;
+      transform: none;
+      animation: none;
+    }
+
+    &__overlay {
+      background: linear-gradient(180deg, rgba(29, 24, 19, 0) 55%, #1d1813 98%);
+    }
+
+    &__inner {
+      padding: calc(clamp(230px, 36vh, 340px) + 0.6rem) 1.5rem 3rem;
+    }
+
+    &__eyebrow {
+      letter-spacing: 0.24em;
+      margin-bottom: 0.9rem;
+    }
+
+    &__rule {
+      margin: 1.3rem auto;
+    }
+
+    &__actions {
+      margin-top: 1.8rem;
+    }
+
+    &__scroll {
+      display: none;
+    }
+  }
+}
+
+@media screen and (min-width: 769px) {
+  .hero {
+    justify-content: flex-start;
+    background: #1d1813;
+
+    &__media,
+    &__overlay {
+      left: 48%;
+    }
+
+    &__media {
+      transform-origin: left center;
+    }
+
+    &__overlay {
+      left: calc(48% - 2px); /* copre il bordo della foto */
+      background: linear-gradient(90deg, #1d1813 4px, rgba(29, 24, 19, 0.1) 22%, rgba(29, 24, 19, 0) 100%);
+    }
+
+    &__inner {
+      width: 50%;
+      max-width: none;
+      padding: 0 clamp(1.5rem, 4vw, 5rem);
+    }
+
+    &__title {
+      font-size: clamp(3.2rem, 6.2vw, 6.6rem);
+    }
+
+    &__subtitle {
+      text-wrap: balance;
+    }
+
+    &__scroll {
+      display: none;
     }
   }
 }

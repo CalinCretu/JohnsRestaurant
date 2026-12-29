@@ -12,12 +12,12 @@
 [[headers]]
   for = "/"
   [headers.values]
-    Link = "</imgs/photos/PanoramaTodi.webp>; rel=preload; as=image"
+    Link = "</imgs/scuola/ScuolaGruppi2.webp>; rel=preload; as=image"
 
 [[headers]]
   for = "/en"
   [headers.values]
-    Link = "</imgs/photos/PanoramaTodi.webp>; rel=preload; as=image"
+    Link = "</imgs/scuola/ScuolaGruppi2.webp>; rel=preload; as=image"
 
 # I file con hash nel nome (assets/index-a1b2c3.js) non cambiano mai contenuto:
 # possono restare in cache per sempre. Netlify di suo usa una cache più prudente.

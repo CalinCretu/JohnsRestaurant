@@ -54,8 +54,16 @@ const messages = {
       scuola_button: "Scuola",
     },
     benvenuti: {
-      title: "Benvenuti",
+      title: "Cucina umbra e tartufo, dalle mani dello chef John Paterson",
       place: "Ristorante a Todi · Umbria"
+    },
+    place: {
+      eyebrow: "Dove siamo",
+      title: "Un ristorante a Todi, tra le colline umbre",
+      p1: "Siamo in Via Altobello Chiaravalle 88, appena fuori dal centro di Todi: un locale raccolto e tranquillo, con tavoli all'aperto e vista sulle colline nella bella stagione.",
+      p2: "In cucina c'è lo chef John Paterson, in sala Elena. Nel menù trovi i sapori dell'Umbria: cacio e pepe con tartufo, tagliolini al tartufo nero di Norcia, strangozzi con porcini e salsicce locali, gnocchetti al sugo di cinghiale e tagliate di carne, con vini umbri e italiani.",
+      p3: "Siamo aperti a pranzo e a cena, da martedì a domenica. Organizziamo anche corsi di cucina a Todi per coppie, amici e gruppi.",
+      school: "Corsi di cucina"
     },
     form: {
       title: "Prenota un Tavolo",
@@ -202,8 +210,16 @@ const messages = {
       scuola_button: "School",
     },
     benvenuti: {
-      title: "Welcome",
+      title: "Umbrian cooking and truffles by Chef John Paterson",
       place: "Restaurant in Todi · Umbria"
+    },
+    place: {
+      eyebrow: "Where we are",
+      title: "A restaurant in Todi, among the Umbrian hills",
+      p1: "You will find us at Via Altobello Chiaravalle 88, just outside the centre of Todi: a small, quiet restaurant with outdoor tables and views of the hills in the warm season.",
+      p2: "Chef John Paterson is in the kitchen and Elena looks after the dining room. The menu is all about Umbria: cacio e pepe with truffle, tagliolini with black Norcia truffle, strangozzi with porcini and local sausages, gnocchetti with wild boar and sliced steaks, with Umbrian and Italian wines.",
+      p3: "We are open for lunch and dinner, Tuesday to Sunday. We also run cooking classes in Todi, in English, for couples, friends and groups.",
+      school: "Cooking classes"
     },
     form: {
       title: "Book a Table",
